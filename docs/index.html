@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Установка Notes, первая заметка, диктовка, задачи, история версий и синхронизация с GitHub.">
+  <title>&lt;notes&gt; / документация</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#start">К руководству</a>
+  <div class="ribbon">✦ markdown ✦ диктовка ✦ задачи ✦ история правок ✦</div>
+  <header class="hero">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="brand" href="https://notes.makark.ru/" aria-label="Лендинг Notes">&lt;notes&gt;</a>
+      <div class="nav-links">
+        <a href="#start">первый запуск</a>
+        <a href="#guide">как пользоваться</a>
+        <a href="#history">история</a>
+      </div>
+    </nav>
+    <div class="intro">
+      <h1>документация</h1>
+      <p>от первой заметки до восстановления правок<br>твои мысли, твои файлы, твой компьютер</p>
+      <div class="search" hidden>
+        <form role="search" aria-label="Поиск по руководству">
+          <label for="docs-query">Найти в документации</label>
+          <div class="search-field">
+            <input id="docs-query" type="search" placeholder="Например, как вернуть текст" autocomplete="off" spellcheck="false" maxlength="160" aria-describedby="search-help" aria-controls="search-results">
+            <button type="submit">Найти</button>
+          </div>
+        </form>
+        <p id="search-help">Поиск работает на этом устройстве.</p>
+        <div class="suggestions" aria-label="Рекомендованные запросы">
+          <span>Рекомендуем</span>
+          <button type="button" data-query="первая заметка">первая заметка</button>
+          <button type="button" data-query="где хранятся файлы">где хранятся файлы</button>
+          <button type="button" data-query="восстановить заметку">восстановить заметку</button>
+        </div>
+        <p class="search-status" role="status" aria-live="polite"></p>
+        <div class="search-results" id="search-results" hidden>
+          <ul></ul>
+          <p class="search-empty" hidden>Попробуй другое слово или один из рекомендованных запросов.</p>
+        </div>
+      </div>
+      <a class="pill start-link" href="#first-note">создать первую заметку</a>
+    </div>
+  </header>
+  <main>
+    <section class="paper" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <nav class="contents" aria-label="Содержание руководства">
+          <div><strong>Начало</strong><a href="#install">Установка</a><a href="#first-note">Первая заметка</a></div>
+          <div><strong>Каждый день</strong><a href="#notes">Markdown и шаблоны</a><a href="#find">Поиск</a><a href="#voice">Диктовка</a><a href="#tasks">Задачи</a></div>
+          <div><strong>Данные</strong><a href="#restore">Восстановление</a><a href="#sync">GitHub</a><a href="#files">Файлы на диске</a><a href="#safe">Сейф и MCP</a></div>
+        </nav>
+        <section id="install" data-search data-title="Установка на macOS и Windows" data-keywords="скачать приложение версия сборка beta бета dmg exe silicon intel установить">
+        <h2 id="start-title">место для первой заметки</h2>
+        <p class="reading">Выбери сборку для своего компьютера. Заметки хранятся в выбранной папке как обычные файлы Markdown.</p>
+        <div class="grid downloads">
+          <article class="card">
+            <h3>macOS</h3>
+            <p>Версия 1.1.0 для macOS 27 и новее. Открой DMG и перетащи приложение в «Программы».</p>
+            <a class="pill" href="https://github.com/EdinstvoAI/-notes-/releases/download/v1.1.0/notes.dmg">скачать для macOS</a>
+            <p class="release"><a href="https://github.com/EdinstvoAI/-notes-/releases/tag/v1.1.0">Что входит в версию 1.1.0</a></p>
+          </article>
+          <article class="card">
+            <h3>Windows</h3>
+            <p>Бета 1.1.3 для Windows 10/11, x64. Запусти установщик EXE и следуй его шагам.</p>
+            <a class="pill" href="https://github.com/EdinstvoAI/-notes-/releases/download/multi-v1.1.3-beta/notes_1.1.3-beta_x64-setup.exe">скачать для Windows</a>
+            <p class="release"><a href="https://github.com/EdinstvoAI/-notes-/releases/tag/multi-v1.1.3-beta">Что входит в бету 1.1.3</a></p>
+          </article>
+        </div>
+        <details class="install-details">
+          <summary>Общая бета 1.1.3 для Mac и сообщения при установке</summary>
+          <p>Для Apple Silicon доступна <a href="https://github.com/EdinstvoAI/-notes-/releases/download/multi-v1.1.3-beta/notes_1.1.3-beta_aarch64.dmg">macOS-сборка общей беты 1.1.3</a>. Это отдельная версия на Tauri. На Mac для Apple Calendar и Touch ID ориентируйся на версию 1.1.0. Опубликованное описание беты противоречиво по Apple Calendar и относит Touch ID к версии на Swift.</p>
+          <p>В описании беты указано, что установщики ещё не подписаны, а macOS-сборка не прошла notarization. Если система блокирует запуск, сверь имя файла и источник с <a href="https://github.com/EdinstvoAI/-notes-/releases/tag/multi-v1.1.3-beta">официальной страницей релиза</a>. Там приведены подробности установки.</p>
+        </details>
+        </section>
+        <section id="first-note" data-search data-title="Первая заметка" data-keywords="первый запуск начать новая заметка создать папку настройка">
+        <h3 class="steps-title">первая заметка за пять шагов</h3>
+        <ol class="steps reading">
+          <li><strong>Выбери папку.</strong> На первом экране нажми «создать папку» или «выбрать папку». Для первой пробы создай пустую локальную папку «Мои заметки». На Mac приложение рекомендует папку вне iCloud Drive для хранения истории.</li>
+          <li><strong>Включи историю, если хочешь возвращаться к правкам.</strong> На шаге «git в папке» нажми «инициализировать». Затем выбери хранение только на этом компьютере, чтобы оставить историю локальной. «Пропустить, настрою потом» позволяет продолжить без настройки истории.</li>
+          <li><strong>Закончи настройку.</strong> В общей бете модель распознавания можно скачать сразу или отложить до настроек. Разрешение микрофона нужно для диктовки. PIN для входа задаётся по желанию.</li>
+          <li><strong>Создай заметку.</strong> В разделе заметок нажми кнопку создания заметки. Назови её «Первая заметка» и запиши пару строк. В общей бете работают <kbd>⌘N</kbd> на Mac и <kbd>Ctrl+N</kbd> в Windows.</li>
+          <li><strong>Найди файл на диске.</strong> Открой выбранную папку в Finder или Проводнике и найди созданный <code>.md</code>. Его можно прочитать любым текстовым редактором.</li>
+        </ol>
+        </section>
+        <section id="guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">заметки, голос и задачи</h2>
+          <div class="grid">
+            <article class="card" id="notes" data-search data-title="Заметки и шаблоны" data-keywords="markdown заголовок список шаблоны текст редактор">
+              <h3>заметки и шаблоны</h3>
+              <p>Пиши в Markdown. Для заголовка начни строку с <code># </code>, для списка — с <code>- </code>. Для повторяющихся записей, например встреч, используй шаблон.</p>
+            </article>
+            <article class="card" id="find" data-search data-title="Поиск в приложении" data-keywords="найти поиск смысл слова команда ctrl k">
+              <h3>поиск</h3>
+              <p>В общей бете поиск открывается по <kbd>⌘K</kbd> на Mac или <kbd>Ctrl+K</kbd> в Windows. Ищи заметки по словам, задачи и фрагменты расшифровок. Поиск по смыслу обозначен на лендинге как бета.</p>
+            </article>
+            <article class="card" id="voice" data-search data-title="Диктовка и расшифровка" data-keywords="голос микрофон whisper gigaam аудио видео запись расшифровать транскрипция горячая клавиша">
+              <h3>диктовка и расшифровка</h3>
+              <p>Диктовка превращает речь в текст. В общей бете для неё используются <kbd>⌥Space</kbd> на Mac и <kbd>Ctrl+Alt+Space</kbd> в Windows. Расшифровка работает с готовой аудио- или видеозаписью. Распознавание выполняется на устройстве после скачивания модели.</p>
+            </article>
+            <article class="card" id="tasks" data-search data-title="Задачи и календарь" data-keywords="чекбокс дата событие apple calendar outlook ics">
+              <h3>задачи и календарь</h3>
+              <p>Начни строку с <code>- [ ]</code>, чтобы добавить чекбокс. В Mac-версии Apple Calendar нужны права доступа к календарю. В Windows beta есть экспорт событий в <code>.ics</code> для календарных приложений.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="dark" id="history" aria-labelledby="history-title">
+      <div class="wrap">
+        <h2 id="history-title">как вернуть старый текст</h2>
+        <details open id="restore" data-search data-title="Восстановить заметку" data-keywords="вернуть текст старый файл абзац удаление потерял восстановление история версия откат">
+          <summary>вчера в заметке был абзац, сегодня его нет</summary>
+          <p>Если для папки включена история, открой раздел «Синхронизация», найди версию по дате и просмотри файл. Если нужен один абзац, скопируй его в текущую заметку. Для возврата всего файла выбери восстановление файла. В версии 1.1.0 восстановление создаёт новую версию, которую тоже можно отменить.</p>
+        </details>
+        <details id="sync" data-search data-title="Синхронизация с GitHub" data-keywords="подключить github git синхронизация копия облако конфликт">
+          <summary>что меняется, если подключить GitHub</summary>
+          <p>Историю можно хранить локально или отправлять в приватный репозиторий GitHub. Вход в общую бету проходит через код на странице GitHub. Перед подключением проверь выбранный репозиторий и состав папки с заметками. При конфликте бета сохраняет обе версии, чтобы их можно было сравнить.</p>
+        </details>
+        <details id="files" data-search data-title="Где хранятся файлы" data-keywords="папка хранение расположение диск finder проводник md pin пароль шифрование">
+          <summary>что остаётся на компьютере</summary>
+          <p>Markdown-файлы находятся в выбранной папке. Разрешение календаря и скачивание моделей нужны для соответствующих функций. PIN закрывает вход в приложение; сами Markdown-файлы остаются доступны другим редакторам.</p>
+        </details>
+        <details id="safe" data-search data-title="Сейф и интеграции" data-keywords="пароли 2fa секреты mcp claude codex cursor доступ">
+          <summary>сейф и интеграции</summary>
+          <p>Сейф хранит пароли, 2FA-коды и секреты отдельно от обычных заметок. На лендинге описаны <a href="https://notes.makark.ru/#security">сейф</a> и <a href="https://notes.makark.ru/#mcp">MCP-интеграции</a>. Настраивая доступ ассистента, проверь разрешённые папки и режим чтения или записи.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <a class="brand" href="https://notes.makark.ru/">&lt;notes&gt;</a>
+      <nav aria-label="Ссылки проекта">
+        <a href="https://github.com/EdinstvoAI/-notes-/releases">релизы</a>
+        <a href="https://github.com/EdinstvoAI/-notes-/issues">сообщить об ошибке</a>
+        <a href="https://github.com/EdinstvoAI/-notes-/blob/HEAD/docs/SETUP.md">сборка для разработчиков</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
