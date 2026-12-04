@@ -14,6 +14,8 @@ function normalize(text) {
 const articles = [...document.querySelectorAll('[data-search]')].map(element => ({
   element,
   title: element.dataset.title,
+  titleText: normalize(element.dataset.title),
+  keywords: normalize(element.dataset.keywords),
   text: normalize([element.dataset.title, element.dataset.keywords, element.textContent].join(' ')),
 }));
 
@@ -31,7 +33,15 @@ function renderResults() {
     empty.hidden = false;
     return;
   }
-  const matches = articles.filter(article => words.every(word => article.text.includes(word)));
+  const matches = articles
+    .filter(article => words.every(word => article.text.includes(word)))
+    .map(article => ({
+      ...article,
+      score: (article.titleText === query ? 100 : 0)
+        + words.filter(word => article.titleText.includes(word)).length * 10
+        + words.filter(word => article.keywords.includes(word)).length * 3,
+    }))
+    .sort((a, b) => b.score - a.score);
   status.textContent = matches.length ? `Результатов — ${matches.length}` : 'Ничего не найдено';
   empty.hidden = matches.length > 0;
   for (const article of matches) {
