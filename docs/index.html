@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;notes&gt; 2.0.0-rc.1 | документация и установка</title>
-  <meta name="description" content="Документация и установка <notes> 2.0.0-rc.1 для macOS и Windows: заметки в Markdown, доски, презентации, виджеты, MCP, календарь, надиктовка и git." />
+  <title>&lt;notes&gt; 2.0.0 | документация и установка</title>
+  <meta name="description" content="Документация и установка <notes> 2.0.0 для macOS и Windows: заметки в Markdown, доски, презентации, виджеты, MCP, календарь, надиктовка и git." />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <script>
     (function(){
@@ -41,7 +41,7 @@
     <aside class="sidebar" aria-label="Разделы документации">
       <div class="nav-group">начало</div>
       <a class="nav-link active" href="#start">о приложении</a>
-      <a class="nav-link" href="#install">установка 2.0.0-rc.1</a>
+      <a class="nav-link" href="#install">установка 2.0.0</a>
 
       <div class="nav-group">для пользователей</div>
       <a class="nav-link" href="#notes">заметки и markdown</a>
@@ -66,7 +66,7 @@
           Здесь собрано всё, что нужно для работы: пошаговая установка для macOS и Windows, подробный разбор возможностей для повседневной работы и технический раздел для разработчиков, которые хотят писать свои виджеты, подключать агентов по MCP или собрать приложение из исходников.
         </p>
         <div class="hero-actions">
-          <a class="cta-btn" href="#install">установить 2.0.0-rc.1</a>
+          <a class="cta-btn" href="#install">установить 2.0.0</a>
           <a class="outline-btn" href="#dev-widgets">раздел для разработчиков</a>
         </div>
 
@@ -86,8 +86,8 @@
       </div>
 
       <section class="chapter" id="install">
-        <h2>установка 2.0.0-rc.1</h2>
-        <p>Выберите вашу систему. Ниже показан каждый шаг, включая первый запуск без предупреждений ОС, а в конце есть прямая кнопка перехода к файлам релиза на GitHub.</p>
+        <h2>установка 2.0.0</h2>
+        <p>Выберите вашу систему. Ниже показан каждый шаг установки и первого запуска приложения на macOS и Windows, а в конце есть кнопка перехода к файлам релиза на GitHub.</p>
 
         <div class="os-switch" role="tablist">
           <button class="os-btn active" data-os="mac">macOS (Apple Silicon)</button>
@@ -98,7 +98,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Откройте образ .dmg и перетащите приложение в Программы</b></div>
-              <p>Скачайте <code>notes_2.0.0-rc.1_aarch64.dmg</code> и откройте его двойным кликом. В окне установщика перетащите иконку <code>notes.app</code> слева на папку <code>Applications</code> справа.</p>
+              <p>Скачайте <code>notes_2.0.0_aarch64.dmg</code> и откройте его двойным кликом. В окне установщика перетащите иконку <code>notes.app</code> слева на папку <code>Applications</code> справа.</p>
               <div class="step-visual">
                 <div class="dmg-scene" aria-label="Схема установки из DMG: перетащите notes.app в Applications">
                   <div class="dmg-item app">
@@ -125,7 +125,7 @@
 
             <div class="step-card">
               <div class="step-head"><span class="step-num">2</span><b>Первый запуск: правый клик по notes.app и Открыть</b></div>
-              <p>Сборка распространяется бесплатно без платной нотаризации Apple, поэтому при обычном двойном клике macOS покажет предупреждение. Откройте папку Программы, нажмите правой кнопкой мыши по <code>notes.app</code> и выберите "Открыть". Если система всё равно не пускает, зайдите в Системные настройки, Конфиденциальность и безопасность и нажмите "Всё равно открыть".</p>
+              <p>При первом запуске macOS может показать окно «notes не открыто»: Apple не смогла проверить приложение на вредоносный код, потому что сборка не прошла нотариальную проверку Apple. Это не означает, что Apple обнаружила вирус. Продолжайте только если скачали DMG из <a href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.0.0" target="_blank" rel="noreferrer">официального релиза</a> и его SHA-256 совпадает с опубликованной на GitHub. В предупреждении нажмите «Готово», а не «Переместить в корзину». Затем откройте  → Системные настройки → Конфиденциальность и безопасность, прокрутите до раздела «Безопасность» и нажмите «Всё равно открыть». Эта кнопка доступна примерно час после попытки запуска. В следующем предупреждении подтвердите «Открыть». Подробнее — в <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noreferrer">инструкции Apple</a>.</p>
               <div class="step-visual">
                 <div class="mac-mock">
                   <div class="mac-app-icon">&lt;n&gt;</div>
@@ -161,7 +161,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Скачайте и запустите установщик .exe</b></div>
-              <p>Загрузите <code>notes_2.0.0-rc.1_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
+              <p>Загрузите <code>notes_2.0.0_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
             </div>
 
             <div class="step-card">
@@ -190,7 +190,7 @@
         <div class="install-finish">
           <div>
             <b>Инструкция понятна? Переходим к загрузке</b>
-            <small>Релиз 2.0.0-rc.1 на GitHub: установщики для macOS (.dmg) и Windows (.exe)</small>
+            <small>Релиз 2.0.0 на GitHub: установщики для macOS (.dmg) и Windows (.exe)</small>
           </div>
           <a class="cta-btn" href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.0.0" target="_blank" rel="noreferrer">перейти на GitHub</a>
         </div>
@@ -346,7 +346,7 @@ cargo test --manifest-path src-tauri/Cargo.toml -p notes-core</code></pre>
       </section>
 
       <footer class="footer">
-        <span>&lt;notes&gt; 2.0.0-rc.1 · MIT License</span>
+        <span>&lt;notes&gt; 2.0.0 · MIT License</span>
         <span>macOS и Windows · открытый исходный код</span>
       </footer>
     </main>
