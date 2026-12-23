@@ -1,13 +1,13 @@
 """RU -> EN / SR translations for index.html (used by scripts/build-langs.py)."""
 
 TRANSLATIONS = {
-    "Заметки в обычных файлах, всё остальное рядом —": {
-        "en": "Notes in plain files, everything else nearby —",
-        "sr": "Beleške u običnim fajlovima, sve ostalo pored —",
+    "Заметки в обычных файлах, всё остальное рядом:": {
+        "en": "Notes in plain files, everything else nearby:",
+        "sr": "Beleške u običnim fajlovima, sve ostalo pored:",
     },
-    "Markdown в твоей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP —": {
-        "en": "Markdown in your folder, local voice dictation, calendar tasks, boards, slides, password safe and MCP —",
-        "sr": "Markdown u tvojoj fascikli, lokalno diktiranje, zadaci u kalendaru, table, prezentacije, sef i MCP —",
+    "Markdown в твоей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP,": {
+        "en": "Markdown in your folder, local voice dictation, calendar tasks, boards, slides, password safe and MCP,",
+        "sr": "Markdown u tvojoj fascikli, lokalno diktiranje, zadaci u kalendaru, table, prezentacije, sef i MCP,",
     },
     "без своего облака": {
         "en": "no cloud lock-in",
@@ -45,7 +45,7 @@ TRANSLATIONS = {
         "en": "Notes, boards, slides and widgets live in a regular folder as",
         "sr": "Beleške, table, prezentacije i vidžeti stoje u običnoj fascikli kao",
     },
-    ". История правок и синхронизация — через Git и GitHub, без закрытой базы.": {
+    ". История правок и синхронизация работают через Git и GitHub, без закрытой базы.": {
         "en": "files. Revision history and sync run on Git and GitHub, with no proprietary database.",
         "sr": "fajlovi. Istorija izmena i sinhronizacija idu preko Git-a i GitHub-a, bez zatvorene baze.",
     },
@@ -53,7 +53,7 @@ TRANSLATIONS = {
         "en": "Dictation and video",
         "sr": "Diktiranje i video",
     },
-    "Один хоткей — и голос распознаётся прямо на компьютере без интернета. Расшифровка видео и аудио с таймкодами и спикерами.": {
+    "Один хоткей, и голос распознаётся прямо на компьютере без интернета. Расшифровка видео и аудио с таймкодами и спикерами.": {
         "en": "One hotkey transcribes your voice locally on-device with no internet. Video and audio transcription with timestamps and speakers.",
         "sr": "Jedna prečica prepoznaje glas lokalno na računaru bez interneta. Transkripcija videa i audija sa vremenskim oznakama i govornicima.",
     },
@@ -61,7 +61,7 @@ TRANSLATIONS = {
         "en": "Tasks and smart search",
         "sr": "Zadaci i pametna pretraga",
     },
-    "Задачи прямо из текста заметок, синхронизация с Apple Calendar и локальный поиск по смыслу — находит нужное, даже если забыли слова.": {
+    "Задачи прямо из текста заметок, синхронизация с Apple Calendar и локальный поиск по смыслу: находит нужное, даже если забыли слова.": {
         "en": "Tasks right inside your notes, Apple Calendar sync, and local semantic search that finds what you meant even if you forgot the exact words.",
         "sr": "Zadaci direktno iz teksta beleški, sinhronizacija sa Apple Calendar-om i lokalna semantička pretraga koja nalazi potrebno čak i ako zaboravite tačne reči.",
     },
@@ -101,7 +101,7 @@ TRANSLATIONS = {
         "en": "<notes> is built by Edinstvo as an open-source workspace for calm thinking. Source code and releases are available on",
         "sr": "<notes> razvija tim Edinstvo kao otvoreni alat za miran rad sa mislima. Izvorni kod i izdanja dostupni su na",
     },
-    ", а подробная инструкция по установке и возможностям — в": {
+    ", а подробная инструкция по установке и возможностям есть в": {
         "en": ", and the full installation guide and feature reference live in the",
         "sr": ", a detaljno uputstvo za instalaciju i mogućnosti nalaze se u",
     },

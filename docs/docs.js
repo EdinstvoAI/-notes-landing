@@ -1,12 +1,8 @@
-import { attachLiquidMetal } from "../assets/metal.js";
-
 const root = document.documentElement;
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches);
 root.dataset.mode = isDark() ? "dark" : "light";
-
-attachLiquidMetal(document.querySelector(".version"));
 
 function runCircularWipe(anchor, mutate, duration = 560) {
   if (reducedMotion() || typeof document.startViewTransition !== "function") {

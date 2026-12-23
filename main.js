@@ -1,5 +1,3 @@
-import { attachLiquidMetal } from "./assets/metal.js";
-
 const root = document.documentElement;
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,7 +47,6 @@ function hydrateDownloadButton() {
   if (href) btn.setAttribute("href", href);
   const textEl = btn.querySelector(".cmd-label");
   if (textEl && label) textEl.textContent = label;
-  attachLiquidMetal(btn);
 }
 
 hydrateDownloadButton();
