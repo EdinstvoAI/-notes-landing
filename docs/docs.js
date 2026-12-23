@@ -1,4 +1,3 @@
-import { launchNotesRipple, revealNotesRipple } from "../assets/ripple.js";
 import { DOCS_DICT, DOCS_LANGS } from "./docs-i18n.js";
 
 const root = document.documentElement;
@@ -7,18 +6,12 @@ const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").match
 const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches);
 root.dataset.mode = isDark() ? "dark" : "light";
 
-revealNotesRipple();
-
-// Return to landing with signature slats ripple
-document.querySelector(".logo")?.addEventListener("click", (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-  e.preventDefault();
-  const r = e.currentTarget.getBoundingClientRect();
+document.querySelector(".logo")?.addEventListener("click", () => {
   const home = currentLang === "ru" ? "/" : `/${currentLang}/`;
-  launchNotesRipple(home, r.left + r.width / 2, r.top + r.height / 2);
+  document.querySelector(".logo")?.setAttribute("href", home);
 });
 
-function runCircularWipe(anchor, mutate, duration = 560) {
+function runCircularWipe(anchor, mutate, duration = 640) {
   if (reducedMotion() || typeof document.startViewTransition !== "function") {
     mutate();
     return;
@@ -26,15 +19,18 @@ function runCircularWipe(anchor, mutate, duration = 560) {
   const r = anchor?.getBoundingClientRect?.();
   const x = r ? r.left + r.width / 2 : innerWidth / 2;
   const y = r ? r.top + r.height / 2 : innerHeight / 2;
-  const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.1;
+  root.classList.add("vt-circle");
   const vt = document.startViewTransition(mutate);
   vt.ready.then(() => {
     document.documentElement.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
-      { duration, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)" }
+      { duration, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards", pseudoElement: "::view-transition-new(root)" }
     );
   }).catch(() => {});
-  vt.finished.catch(() => {});
+  vt.finished.catch(() => {}).finally(() => {
+    root.classList.remove("vt-circle");
+  });
 }
 
 document.getElementById("theme-toggle")?.addEventListener("click", (e) => {

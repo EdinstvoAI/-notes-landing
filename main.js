@@ -1,12 +1,10 @@
-import { launchNotesRipple, prefetchPage, revealNotesRipple } from "./assets/ripple.js";
-
 const root = document.documentElement;
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches);
 root.dataset.mode = isDark() ? "dark" : "light";
 
-function runCircularWipe(anchor, mutate, duration = 560) {
+function runCircularWipe(anchor, mutate, duration = 640) {
   if (reducedMotion() || typeof document.startViewTransition !== "function") {
     mutate();
     return Promise.resolve();
@@ -14,21 +12,24 @@ function runCircularWipe(anchor, mutate, duration = 560) {
   const r = anchor?.getBoundingClientRect?.();
   const x = r ? r.left + r.width / 2 : innerWidth / 2;
   const y = r ? r.top + r.height / 2 : innerHeight / 2;
-  const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.1;
 
+  root.classList.add("vt-circle");
   const vt = document.startViewTransition(mutate);
   vt.ready.then(() => {
     document.documentElement.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
-      { duration, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)" }
+      { duration, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards", pseudoElement: "::view-transition-new(root)" }
     );
   }).catch(() => {});
-  return vt.finished.catch(() => {});
+  return vt.finished.catch(() => {}).finally(() => {
+    root.classList.remove("vt-circle");
+  });
 }
 
 document.querySelector(".rs-theme")?.addEventListener("click", (event) => {
   const next = isDark() ? "light" : "dark";
-  runCircularWipe(event.currentTarget, () => {
+  void runCircularWipe(event.currentTarget, () => {
     root.dataset.theme = next;
     root.dataset.mode = next;
     try { localStorage.setItem("theme", next); } catch {}
@@ -36,8 +37,9 @@ document.querySelector(".rs-theme")?.addEventListener("click", (event) => {
 });
 
 function detectPlatform() {
-  const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "").toLowerCase();
-  return ua.includes("win") ? "win" : "mac";
+  const p = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "").toLowerCase();
+  if (p.includes("win")) return "win";
+  return "mac";
 }
 
 function hydrateDownloadButton() {
@@ -52,23 +54,8 @@ function hydrateDownloadButton() {
 }
 
 hydrateDownloadButton();
-revealNotesRipple();
 
-// Prefetch /docs/ on hover and launch signature fluted-glass slats ripple on click
-document.addEventListener("pointerenter", (event) => {
-  const link = event.target.closest?.('a[href^="/docs/"]');
-  if (link) prefetchPage(link.href);
-}, true);
-
-document.addEventListener("click", (event) => {
-  const link = event.target.closest?.('a[href^="/docs/"]');
-  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const r = link.getBoundingClientRect();
-  launchNotesRipple(link.href, r.left + r.width / 2, r.top + r.height / 2);
-});
-
-// Smooth in-place language switch (RU / EN / SR) with circular wipe
+// Smooth in-place language switch (RU / EN / SR) expanding straight from the clicked button
 let langInFlight = false;
 document.addEventListener("click", async (event) => {
   const link = event.target.closest?.(".rs-lang");
@@ -108,22 +95,7 @@ document.addEventListener("click", async (event) => {
         });
       }
       hydrateDownloadButton();
-revealNotesRipple();
-
-// Prefetch /docs/ on hover and launch signature fluted-glass slats ripple on click
-document.addEventListener("pointerenter", (event) => {
-  const link = event.target.closest?.('a[href^="/docs/"]');
-  if (link) prefetchPage(link.href);
-}, true);
-
-document.addEventListener("click", (event) => {
-  const link = event.target.closest?.('a[href^="/docs/"]');
-  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const r = link.getBoundingClientRect();
-  launchNotesRipple(link.href, r.left + r.width / 2, r.top + r.height / 2);
-});
-    }, 600);
+    }, 640);
   } catch {
     location.href = link.href;
   } finally {

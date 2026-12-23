@@ -56,7 +56,8 @@
 <div class="rs-wrap">
   <header class="rs-header anim-in" style="--delay:0ms">
     <a class="app-icon" href="/" aria-label="<notes>">
-      <img src="assets/icons/app-icon.png" alt="<notes>" width="64" height="64">
+      <img class="theme-light-only" src="assets/icons/app-icon.png" alt="<notes>" width="64" height="64">
+      <img class="theme-dark-only" src="assets/icons/app-icon-light.png" alt="<notes>" width="64" height="64">
     </a>
     <div class="rs-top-tools">
       <button class="rs-theme" type="button" aria-label="Сменить тему">
@@ -70,7 +71,7 @@
   </header>
 
   <section class="rs-hero">
-    <h1 class="anim-in" style="--delay:60ms">Заметки в обычных файлах, всё остальное рядом: <span class="rs-brand-inline">&lt;notes&gt;</span></h1>
+    <h1 class="anim-in" style="--delay:60ms">Заметки в обычных файлах, всё остальное рядом: <span class="rs-wordmark"><img class="theme-light-only" src="assets/icons/logo-black.png" alt="<notes>"><img class="theme-dark-only" src="assets/icons/logo-white.png" alt="<notes>"></span></h1>
     <p class="rs-lead anim-in" style="--delay:120ms">Markdown в твоей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP, <strong>без своего облака</strong> и <strong>подписок</strong>.</p>
 
     <div class="rs-cta anim-in" style="--delay:180ms">
@@ -78,7 +79,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
         <span class="cmd-label">Скачать для macOS</span>
       </a>
-      <a class="rs-btn primary" href="/docs/">
+      <a class="rs-btn" href="/docs/">
         <span>Документация</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </a>

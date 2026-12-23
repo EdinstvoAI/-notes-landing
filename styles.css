@@ -81,12 +81,13 @@
 }
 
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+@keyframes wipe-in-right {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
 }
-::view-transition-new(root) { z-index: 2; }
-::view-transition-old(root) { z-index: 1; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; z-index: 1; }
+::view-transition-new(root) { animation: wipe-in-right 520ms var(--ease-apple) both; mix-blend-mode: normal; z-index: 2; }
+html.vt-circle::view-transition-new(root) { animation: none; }
 
 * { box-sizing: border-box; }
 html { background: var(--page); }
@@ -149,6 +150,15 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
   object-fit: cover;
   display: block;
 }
+.theme-dark-only { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-light-only { display: none !important; }
+  :root:not([data-theme="light"]) .theme-dark-only { display: block !important; }
+}
+:root[data-theme="dark"] .theme-light-only { display: none !important; }
+:root[data-theme="dark"] .theme-dark-only { display: block !important; }
+:root[data-theme="light"] .theme-light-only { display: block !important; }
+:root[data-theme="light"] .theme-dark-only { display: none !important; }
 
 .rs-top-tools {
   display: flex;
@@ -210,10 +220,16 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
   line-height: 1.12;
   letter-spacing: -.07em;
 }
-.rs-brand-inline {
-  font-weight: 700;
-  letter-spacing: -.06em;
-  white-space: nowrap;
+.rs-wordmark {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.06em;
+  margin-left: 4px;
+}
+.rs-wordmark img {
+  height: 0.78em;
+  width: auto;
+  display: block;
 }
 
 .rs-lead {
@@ -238,19 +254,63 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 
 .rs-cmd {
   position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   height: 42px;
   padding: 0 18px;
   border-radius: 12px;
-  background: var(--accent);
-  box-shadow: 0 4px 16px rgba(229, 77, 51, 0.24);
+  background: linear-gradient(180deg, #2d2d32 0%, #121215 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 6px 20px rgba(0, 0, 0, 0.22);
   font: 500 14.5px/1 var(--font-sans);
   letter-spacing: -.05em;
   color: #ffffff;
   text-decoration: none;
-  transition: transform .26s var(--ease-apple), box-shadow .26s var(--ease-apple), filter .2s var(--ease-apple);
+  transition: transform .26s var(--ease-apple), box-shadow .26s var(--ease-apple);
+}
+.rs-cmd::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.16) 48%, transparent 72%);
+  transform: translateX(-110%);
+  transition: transform .7s var(--ease-apple);
+  pointer-events: none;
+}
+.rs-cmd:hover::after { transform: translateX(110%); }
+.rs-cmd:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 10px 26px rgba(0, 0, 0, 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rs-cmd {
+    background: linear-gradient(180deg, #ffffff 0%, #e1e1e6 100%);
+    color: #0c0c0e;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+      0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+  :root:not([data-theme="light"]) .rs-cmd::after {
+    background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.65) 48%, transparent 72%);
+  }
+}
+:root[data-theme="dark"] .rs-cmd {
+  background: linear-gradient(180deg, #ffffff 0%, #e1e1e6 100%);
+  color: #0c0c0e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 6px 20px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="dark"] .rs-cmd::after {
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.65) 48%, transparent 72%);
 }
 .rs-cmd svg {
   width: 15px;
@@ -260,10 +320,6 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.rs-cmd:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 8px 24px rgba(229, 77, 51, 0.34);
 }
 .rs-cmd:active { transform: scale(.975); }
 
