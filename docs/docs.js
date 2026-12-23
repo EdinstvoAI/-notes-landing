@@ -1,123 +1,158 @@
-(() => {
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  const overlay = document.getElementById("search-overlay");
-  const input = document.getElementById("search-input");
-  const results = document.getElementById("search-results");
-  const navLinks = [...document.querySelectorAll(".nav-link")];
-  const chapters = [...document.querySelectorAll("section.chapter, .hero")];
+import { attachLiquidMetal } from "../assets/metal.js";
 
-  function syncThemeLabel() {
-    const dark = root.dataset.theme === "dark";
-    if (themeBtn) themeBtn.textContent = dark ? "светлая" : "тёмная";
+const root = document.documentElement;
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches);
+root.dataset.mode = isDark() ? "dark" : "light";
+
+attachLiquidMetal(document.querySelector(".version"));
+
+function runCircularWipe(anchor, mutate, duration = 560) {
+  if (reducedMotion() || typeof document.startViewTransition !== "function") {
+    mutate();
+    return;
   }
-  syncThemeLabel();
-  themeBtn?.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
+  const r = anchor?.getBoundingClientRect?.();
+  const x = r ? r.left + r.width / 2 : innerWidth / 2;
+  const y = r ? r.top + r.height / 2 : innerHeight / 2;
+  const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(mutate);
+  vt.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
+      { duration, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  }).catch(() => {});
+}
+
+document.getElementById("theme-toggle")?.addEventListener("click", (e) => {
+  const next = isDark() ? "light" : "dark";
+  runCircularWipe(e.currentTarget, () => {
     root.dataset.theme = next;
-    localStorage.setItem("notes-docs-theme", next);
-    syncThemeLabel();
+    root.dataset.mode = next;
+    try { localStorage.setItem("theme", next); } catch {}
   });
+});
 
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      const id = e.target.id;
-      navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
-    }
-  }, { rootMargin: "-20% 0px -65% 0px" });
-  chapters.forEach((c) => io.observe(c));
+// Mobile menu
+const sidebar = document.getElementById("docs-navigation");
+const menuBtn = document.getElementById("menu-toggle");
+menuBtn?.addEventListener("click", () => {
+  const open = sidebar?.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(!!open));
+});
+sidebar?.addEventListener("click", (e) => {
+  if (e.target.closest("a")) sidebar.classList.remove("open");
+});
 
-  const index = chapters.map((el) => ({
-    id: el.id,
-    title: (el.querySelector("h1, h2")?.textContent || "").trim(),
-    text: (el.textContent || "").replace(/\s+/g, " ").trim(),
-  }));
-
-  let sel = 0;
-  function renderHits(q) {
-    const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const hits = words.length
-      ? index.filter((item) => words.every((w) => item.text.toLowerCase().includes(w)))
-      : index;
-    sel = 0;
-    results.innerHTML = hits.length
-      ? hits.map((h, i) => `<button class="search-hit${i === 0 ? " sel" : ""}" data-go="#${h.id}">
-          <b>${h.title}</b>
-          <small>${h.text.slice(0, 110)}...</small>
-        </button>`).join("")
-      : `<div class="search-hit"><small>ничего не нашлось</small></div>`;
+// Active section highlight
+const navLinks = [...document.querySelectorAll(".nav-link, .toc-link")];
+const chapters = [...document.querySelectorAll("section.chapter, .hero")];
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    const id = e.target.id;
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
   }
+}, { rootMargin: "-18% 0px -68% 0px" });
+chapters.forEach((c) => io.observe(c));
 
-  function openSearch() {
-    overlay.classList.add("open");
-    input.value = "";
-    renderHits("");
-    requestAnimationFrame(() => input.focus());
+// Search dialog (⌘K / Ctrl+K)
+const overlay = document.getElementById("search-overlay");
+const input = document.getElementById("search-input");
+const results = document.getElementById("search-results");
+const index = chapters.map((el) => ({
+  id: el.id,
+  title: (el.querySelector("h1, h2")?.textContent || "").trim(),
+  text: (el.textContent || "").replace(/\s+/g, " ").trim(),
+}));
+
+let sel = 0;
+function renderHits(q) {
+  const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const hits = words.length ? index.filter((i) => words.every((w) => i.text.toLowerCase().includes(w))) : index;
+  sel = 0;
+  results.innerHTML = hits.length
+    ? hits.map((h, i) => `<button class="search-hit${i === 0 ? " sel" : ""}" data-go="#${h.id}">
+        <b>${h.title}</b><small>${h.text.slice(0, 110)}...</small></button>`).join("")
+    : `<div class="search-hit"><small>ничего не нашлось</small></div>`;
+}
+function openSearch() {
+  overlay.classList.add("open");
+  input.value = "";
+  renderHits("");
+  requestAnimationFrame(() => input.focus());
+}
+function closeSearch() { overlay.classList.remove("open"); }
+
+document.getElementById("open-search")?.addEventListener("click", openSearch);
+overlay?.addEventListener("click", (e) => { if (e.target === overlay) closeSearch(); });
+input?.addEventListener("input", () => renderHits(input.value));
+results?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-go]");
+  if (!btn) return;
+  closeSearch();
+  location.hash = btn.dataset.go;
+});
+
+window.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.code === "KeyK") {
+    e.preventDefault();
+    overlay.classList.contains("open") ? closeSearch() : openSearch();
+    return;
   }
-  function closeSearch() { overlay.classList.remove("open"); }
+  if (!overlay?.classList.contains("open")) return;
+  if (e.key === "Escape") { closeSearch(); return; }
+  const items = [...results.querySelectorAll(".search-hit[data-go]")];
+  if (!items.length) return;
+  if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % items.length; }
+  else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + items.length) % items.length; }
+  else if (e.key === "Enter") { e.preventDefault(); items[sel]?.click(); return; }
+  items.forEach((el, i) => el.classList.toggle("sel", i === sel));
+});
 
-  document.getElementById("open-search")?.addEventListener("click", openSearch);
-  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeSearch(); });
-  input.addEventListener("input", () => renderHits(input.value));
-  results.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-go]");
-    if (!btn) return;
-    closeSearch();
-    location.hash = btn.dataset.go;
+// Showcase tabs
+const shotImg = document.getElementById("showcase-img");
+const shotCap = document.getElementById("showcase-cap");
+document.querySelectorAll(".showcase-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".showcase-tab").forEach((b) => b.classList.toggle("active", b === btn));
+    if (shotImg) shotImg.src = btn.dataset.shot;
+    if (shotCap) shotCap.textContent = btn.dataset.cap;
   });
+});
 
-  window.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      overlay.classList.contains("open") ? closeSearch() : openSearch();
-      return;
-    }
-    if (!overlay.classList.contains("open")) return;
-    if (e.key === "Escape") { closeSearch(); return; }
-    const items = [...results.querySelectorAll(".search-hit[data-go]")];
-    if (!items.length) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % items.length; }
-    else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + items.length) % items.length; }
-    else if (e.key === "Enter") { e.preventDefault(); items[sel]?.click(); return; }
-    items.forEach((el, i) => el.classList.toggle("sel", i === sel));
+// OS switch
+const setOs = (os) => {
+  document.querySelectorAll(".os-btn").forEach((b) => b.classList.toggle("active", b.dataset.os === os));
+  document.querySelectorAll(".os-panel").forEach((p) => p.classList.toggle("active", p.dataset.osPanel === os));
+};
+document.querySelectorAll(".os-btn").forEach((btn) => btn.addEventListener("click", () => setOs(btn.dataset.os)));
+const qOs = new URLSearchParams(location.search).get("os");
+if (qOs === "win" || qOs === "mac") setOs(qOs);
+else if (/Win/i.test(navigator.platform || navigator.userAgent)) setOs("win");
+
+// Interactive installer mocks
+const winMore = document.getElementById("win-more-btn");
+const winRun = document.getElementById("win-run-btn");
+winMore?.addEventListener("click", () => {
+  if (winRun) winRun.hidden = false;
+  winMore.textContent = "Приложение: notes_2.0.1_x64-setup.exe | Издатель: Неизвестный издатель";
+});
+winRun?.addEventListener("click", () => { winRun.textContent = "Готово, установщик запущен"; });
+const macOpen = document.getElementById("mac-open-demo");
+macOpen?.addEventListener("click", () => { macOpen.textContent = "Открыто"; });
+
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    await navigator.clipboard?.writeText(btn.dataset.copy || "").catch(() => {});
+    const prev = btn.textContent;
+    btn.textContent = "скопировано";
+    setTimeout(() => { btn.textContent = prev; }, 1400);
   });
+});
 
-  const shotImg = document.getElementById("showcase-img");
-  const shotCap = document.getElementById("showcase-cap");
-  document.querySelectorAll(".showcase-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".showcase-tab").forEach((b) => b.classList.toggle("active", b === btn));
-      if (shotImg) shotImg.src = btn.dataset.shot;
-      if (shotCap) shotCap.textContent = btn.dataset.cap;
-    });
-  });
-
-  const setOs = (os) => {
-    document.querySelectorAll(".os-btn").forEach((b) => b.classList.toggle("active", b.dataset.os === os));
-    document.querySelectorAll(".os-panel").forEach((p) => p.classList.toggle("active", p.dataset.osPanel === os));
-  };
-  document.querySelectorAll(".os-btn").forEach((btn) => btn.addEventListener("click", () => setOs(btn.dataset.os)));
-  const qOs = new URLSearchParams(location.search).get("os");
-  if (qOs === "win" || qOs === "mac") setOs(qOs);
-  else if (/Win/i.test(navigator.platform || navigator.userAgent)) setOs("win");
-
-  const winMore = document.getElementById("win-more-btn");
-  const winRun = document.getElementById("win-run-btn");
-  winMore?.addEventListener("click", () => {
-    if (winRun) winRun.hidden = false;
-    winMore.textContent = "Приложение: notes_2.0.0_x64-setup.exe | Издатель: Неизвестный издатель";
-  });
-  winRun?.addEventListener("click", () => { winRun.textContent = "Готово, установщик запущен"; });
-  const macOpen = document.getElementById("mac-open-demo");
-  macOpen?.addEventListener("click", () => { macOpen.textContent = "Открыто"; });
-
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      await navigator.clipboard?.writeText(btn.dataset.copy || "").catch(() => {});
-      const prev = btn.textContent;
-      btn.textContent = "скопировано";
-      setTimeout(() => { btn.textContent = prev; }, 1400);
-    });
-  });
-})();
+document.querySelector(".back-to-top")?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
