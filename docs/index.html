@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Документация / &lt;notes&gt; v2.3.0</title>
-  <meta name="description" content="Документация и установка <notes> 2.3.0 для macOS и Windows: заметки в Markdown, теги, связанные фрагменты, диаграммы, доски, презентации, виджеты, MCP, календарь, надиктовка, сейф и git.">
+  <title>Документация / &lt;notes&gt; v2.4.0</title>
+  <meta name="description" content="Документация и установка <notes> 2.4.0 для macOS и Windows: заметки в Markdown, теги, связанные фрагменты, диаграммы, доски, презентации, виджеты, MCP, календарь, надиктовка, сейф и git.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="docs.css?v=230">
-  <script type="module" src="docs.js?v=230"></script>
+  <link rel="stylesheet" href="docs.css?v=241">
+  <script type="module" src="docs.js?v=241"></script>
 </head>
 <body>
   <header class="docs-header">
@@ -25,7 +25,7 @@
         <img class="logo-word theme-light-only" src="../assets/icons/logo-black.png" alt="<notes>" height="15">
         <img class="logo-word theme-dark-only" src="../assets/icons/logo-white.png" alt="<notes>" height="15">
       </a>
-      <a class="version" href="#start" title="Версия v2.3.0">v2.3.0</a>
+      <a class="version" href="#start" title="Версия v2.4.0">v2.4.0</a>
     </div>
     <button class="search-open" id="open-search" type="button" aria-label="Поиск по документации">
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -49,15 +49,19 @@
 
   <div class="layout">
     <aside class="sidebar" id="docs-navigation" aria-label="Документация">
+      <div class="audience-switch" role="tablist" aria-label="Версия документации">
+        <button class="audience-btn active" type="button" role="tab" aria-selected="true" data-audience="user">Пользователям</button>
+        <button class="audience-btn" type="button" role="tab" aria-selected="false" data-audience="dev">Разработчикам</button>
+      </div>
       <nav>
-        <section class="nav-group">
+        <section class="nav-group" data-audience="user">
           <h2 class="nav-caption"><svg viewBox="0 0 24 24"><path d="M5 19c2-6 6-10 14-14-4 8-8 12-14 14Zm0 0 3-1M9 11l4 4"/></svg><span>Быстрый старт</span></h2>
           <ul>
-            <li><a class="nav-link active" href="#start" data-group="Быстрый старт"><span>Введение</span><span class="ver-chip">2.3.0</span></a></li>
-            <li><a class="nav-link" href="#install" data-group="Быстрый старт"><span>Установка</span><span class="ver-chip">2.3.0</span></a></li>
+            <li><a class="nav-link active" href="#start" data-group="Быстрый старт"><span>Введение</span><span class="ver-chip">2.4.0</span></a></li>
+            <li><a class="nav-link" href="#install" data-group="Быстрый старт"><span>Установка</span><span class="ver-chip">2.4.0</span></a></li>
           </ul>
         </section>
-        <section class="nav-group">
+        <section class="nav-group" data-audience="user">
           <h2 class="nav-caption"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Zm16 0h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z"/></svg><span>Для пользователей</span></h2>
           <ul>
             <li><a class="nav-link" href="#notes" data-group="Для пользователей"><span>Заметки и Markdown</span></a></li>
@@ -70,11 +74,14 @@
             <li><a class="nav-link" href="#shortcuts" data-group="Для пользователей"><span>Горячие клавиши</span></a></li>
           </ul>
         </section>
-        <section class="nav-group">
+        <section class="nav-group" data-audience="dev" hidden>
           <h2 class="nav-caption"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/></svg><span>Для разработчиков</span></h2>
           <ul>
+            <li><a class="nav-link" href="#dev-arch" data-group="Для разработчиков"><span>Архитектура</span><span class="ver-chip">2.4.0</span></a></li>
             <li><a class="nav-link" href="#dev-format" data-group="Для разработчиков"><span>Формат хранилища</span></a></li>
-            <li><a class="nav-link" href="#dev-widgets" data-group="Для разработчиков"><span>Свои виджеты и MCP</span></a></li>
+            <li><a class="nav-link" href="#dev-widgets" data-group="Для разработчиков"><span>Свои виджеты и разделы</span></a></li>
+            <li><a class="nav-link" href="#dev-mcp" data-group="Для разработчиков"><span>MCP-сервер и AI-навыки</span></a></li>
+            <li><a class="nav-link" href="#dev-security" data-group="Для разработчиков"><span>Безопасность и приватность</span></a></li>
             <li><a class="nav-link" href="#dev-build" data-group="Для разработчиков"><span>Сборка из исходников</span></a></li>
           </ul>
         </section>
@@ -91,7 +98,7 @@
       </div>
 
       <!-- 1. Введение -->
-      <article class="doc-page active" id="start" data-title="Введение" data-group="Быстрый старт">
+      <article class="doc-page active" id="start" data-audience="user" data-title="Введение" data-group="Быстрый старт">
         <h1>Введение</h1>
         <div class="doc-actions">
           <button class="doc-action copy-page" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Копировать страницу</span></button>
@@ -100,30 +107,31 @@
         </div>
         <p class="page-lead">&lt;notes&gt; открытое приложение для заметок на macOS и Windows. Все заметки, доски, презентации и виджеты хранятся обычными файлами <code>.md</code> в вашей папке, без закрытой базы и подписок.</p>
         <div class="start">
-          <a class="primary" href="#install">Установить v2.3.0</a>
+          <a class="primary" href="#install">Установить v2.4.0</a>
           <a href="#dev-widgets">Виджеты и MCP</a>
           <a href="https://github.com/EdinstvoAI/-notes-/releases">Релизы на GitHub</a>
         </div>
 
-        <h2 id="whats-new">Что нового <span class="ver-chip">2.3.0</span></h2>
+        <h2 id="whats-new">Что нового <span class="ver-chip">2.4.0</span></h2>
         <table>
           <tr><th>Обновление</th><th>Что изменилось</th></tr>
-          <tr><td>Отключаемые разделы</td><td>Скрывайте и включайте дополнительные разделы в Настройках без удаления файлов; поддержка пользовательских разделов.</td></tr>
-          <tr><td>Встроенная документация</td><td>Полноценная офлайн-справка внутри приложения (Настройки → Документация) с мгновенным поиском.</td></tr>
-          <tr><td>Полный перевод EN / SR</td><td>Синхронизированная локализация на английский и сербский для всех новых экранов, настроек, досок, слайдов, виджетов и обновлений.</td></tr>
+          <tr><td>Папки и автосохранение</td><td>Исправлено переименование папок в хранилище, перенос их тегов и устранены гонки автосохранения при быстром переключении заметок.</td></tr>
+          <tr><td>Прогресс расшифровки</td><td>Отображение реальных этапов и процентов при расшифровке видео/аудио и определении спикеров.</td></tr>
+          <tr><td>Надёжность Rust-ядра</td><td>Исправлен экспорт <code>.ics</code> для времени вида <code>9:00</code> и усилена фильтрация служебных файлов в наблюдателе.</td></tr>
+          <tr><td>Модалки, хоткеи и UI</td><td>Стеклянная модалка ввода вместо системного prompt, блокировка хоткеев поверх экрана входа и более чёткое отделение правой панели.</td></tr>
         </table>
 
         <div class="cards">
-          <a href="#install"><b>Установка v2.3.0</b><span>Пошаговая инструкция для macOS (.dmg) и Windows (.exe) с разбором первого запуска.</span></a>
+          <a href="#install"><b>Установка v2.4.0</b><span>Пошаговая инструкция для macOS (.dmg) и Windows (.exe) с разбором первого запуска.</span></a>
           <a href="#notes"><b>Заметки и Markdown</b><span>Графические таблицы, сравнение картинок, схемы Mermaid и экспорт в PDF.</span></a>
           <a href="#sync-safe"><b>Синхронизация и сейф</b><span>История правок в Git/GitHub, Touch ID, Windows Hello и 2FA-коды.</span></a>
-          <a href="#dev-widgets"><b>Свои виджеты и MCP</b><span>Локальные HTML-виджеты в песочнице и подключение Claude, Codex, Cursor.</span></a>
+          <a href="#dev-arch"><b>Раздел для разработчиков</b><span>Архитектура, форматы файлов, CSP-виджеты, MCP-сервер, модель безопасности и сборка.</span></a>
         </div>
       </article>
 
       <!-- 2. Установка -->
-      <article class="doc-page" id="install" data-title="Установка" data-group="Быстрый старт">
-        <h1>Установка v2.3.0</h1>
+      <article class="doc-page" id="install" data-audience="user" data-title="Установка" data-group="Быстрый старт">
+        <h1>Установка v2.4.0</h1>
         <p class="page-lead">Выберите вашу систему. Ниже показан каждый шаг установки и первого запуска приложения на macOS и Windows.</p>
 
         <div class="os-switch" role="tablist">
@@ -135,7 +143,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Откройте образ .dmg и перетащите приложение в Программы</b></div>
-              <p>Скачайте <code>notes_2.3.0_aarch64.dmg</code> со страницы релиза и перетащите <code>notes.app</code> в папку <code>Applications</code>.</p>
+              <p>Скачайте <code>notes_2.4.0_aarch64.dmg</code> со страницы релиза и перетащите <code>notes.app</code> в папку <code>Applications</code>.</p>
             </div>
             <div class="step-card">
               <div class="step-head"><span class="step-num">2</span><b>Первый запуск: разрешите открытие в Системных настройках</b></div>
@@ -156,7 +164,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Скачайте и запустите установщик .exe</b></div>
-              <p>Загрузите <code>notes_2.3.0_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
+              <p>Загрузите <code>notes_2.4.0_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
             </div>
             <div class="step-card">
               <div class="step-head"><span class="step-num">2</span><b>Пройдите окно Windows SmartScreen</b></div>
@@ -179,128 +187,178 @@
         </div>
 
         <div class="start" style="margin-top:22px">
-          <a class="primary" href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.3.0" target="_blank" rel="noreferrer">Скачать v2.3.0 на GitHub</a>
+          <a class="primary" href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.4.0" target="_blank" rel="noreferrer">Скачать v2.4.0 на GitHub</a>
         </div>
+
+        <h2>Обновления приложения</h2>
+        <p>В Настройках → «О приложении» встроенная проверка обновлений сверяет вашу версию с публичным GitHub Releases API (без токена, аккаунтов и телеметрии) и сразу предлагает ссылку на свежий <code>.dmg</code> или <code>.exe</code>.</p>
       </article>
 
       <!-- 3. Заметки и Markdown -->
-      <article class="doc-page" id="notes" data-title="Заметки и Markdown" data-group="Для пользователей">
+      <article class="doc-page" id="notes" data-audience="user" data-title="Заметки и Markdown" data-group="Для пользователей">
         <h1>Заметки и Markdown</h1>
-        <p class="page-lead">Все заметки хранятся как обычные файлы <code>.md</code> в выбранной вами папке. Хранилище открывается любым текстовым редактором.</p>
-        <h2>Возможности редактора</h2>
+        <p class="page-lead">Все заметки хранятся как обычные файлы <code>.md</code> в выбранной вами папке. Хранилище открывается любым текстовым редактором, а автосохранение бережно сохраняет переносы строк (LF/CRLF).</p>
+
+        <h2>Папки, вкладки и навигация</h2>
         <ul>
-          <li><strong>Графические таблицы</strong>: редактируются по ячейкам кликом, переход по Enter, добавление строк и колонок при сохранении стандартного Markdown.</li>
-          <li><strong>Сравнение изображений</strong>: наведите на картинку и нажмите «сравнить с другим» (режимы ползунка, прозрачности и рядом).</li>
-          <li><strong>Теги заметок и папок</strong>: назначайте теги в frontmatter заметки или на папку и фильтруйте заметки в обзоре одним кликом.</li>
-          <li><strong>Связанные фрагменты</strong>: ссылайтесь на документы через <code>[[заметка]]</code> или встраивайте живой фрагмент через <code>![[заметка^block-id]]</code> с отслеживанием обратных ссылок.</li>
-          <li><strong>Схемы Mermaid</strong>: блок <code>```mermaid</code> строит <code>flowchart</code>, <code>sequenceDiagram</code>, <code>stateDiagram-v2</code> и <code>mindmap</code> в SVG локально.</li>
-          <li><strong>Экспорт в PDF</strong>: правый клик по заметке, меню Файл на macOS или <code>⌘⇧E</code> / <code>Ctrl⇧E</code> с выбором формата, ориентации и полей.</li>
+          <li><strong>Дерево и обзор папок</strong>: создавайте папки, переименовывайте их через контекстное меню, закрепляйте важные заметки наверху и переносите файлы перетаскиванием (с защитой от циклического переноса).</li>
+          <li><strong>Вкладки</strong>: открывайте несколько заметок одновременно в верхней строке листа; закрытие вкладки — крестиком или <code>⌘W</code> / <code>Ctrl+W</code>.</li>
+          <li><strong>Шаблоны и заметка дня</strong>: кладите заготовки <code>.md</code> в папку <code>шаблоны/</code> с плейсхолдерами <code>{{дата}}</code>, <code>{{время}}</code> и <code>{{название}}</code>; в Настройках → «Шаблоны» можно включить автосоздание заметки дня в <code>дневник/</code>.</li>
+          <li><strong>Просмотр вложений</strong>: PDF, фото, видео и аудио из папки хранилища открываются прямо внутри приложения.</li>
+        </ul>
+
+        <h2>Теги и связанные фрагменты</h2>
+        <ul>
+          <li><strong>Теги заметок и папок</strong>: назначайте явные теги через панель над заметкой (сохраняются в frontmatter) или на карточке папки. В обзоре «Все заметки» фильтрация по тегу работает в один клик; при переносе или переименовании папки её теги сохраняются.</li>
+          <li><strong>Внутренние ссылки и встраивание блоков</strong>: ссылайтесь на заметку через <code>[[имя заметки]]</code> или встраивайте живой фрагмент (абзац или таблицу) через <code>![[имя заметки^block-id]]</code>. Блок обновляется автоматически при правке источника, внизу показываются обратные ссылки, а циклы перехватываются безопасно.</li>
+        </ul>
+
+        <h2>Таблицы, схемы, виджеты и PDF</h2>
+        <ul>
+          <li><strong>Графические таблицы</strong>: редактируются по ячейкам кликом, переход по <code>Enter</code>, добавление и удаление строк/колонок при сохранении чистого GFM Markdown.</li>
+          <li><strong>Схемы Mermaid</strong>: блок <code>```mermaid</code> строит <code>flowchart</code>, <code>sequenceDiagram</code>, <code>stateDiagram-v2</code> и <code>mindmap</code> в SVG полностью офлайн; ошибка в одной схеме не ломает остальную заметку.</li>
+          <li><strong>Встроенные виджеты с ресайзом</strong>: вставляйте виджеты из библиотеки и меняйте их размер пресетами <code>S / M / L / Авто</code> или потянув за край/угол блока — размеры сохраняются в Markdown без потери состояния виджета.</li>
+          <li><strong>Сравнение изображений</strong>: наведите на картинку и нажмите «сравнить с другим» (ползунок, прозрачность или рядом).</li>
+          <li><strong>Экспорт в PDF</strong>: правый клик по заметке, меню «Файл» или <code>⌘⇧E</code> / <code>Ctrl+Shift+E</code> — выбор формата (A4/Letter), ориентации, полей и масштаба с контрастной светлой страницей и явными карточками-заглушками для интерактивных виджетов.</li>
         </ul>
       </article>
 
       <!-- 4. Формулы -->
-      <article class="doc-page" id="math" data-title="Формулы и расчёты" data-group="Для пользователей">
+      <article class="doc-page" id="math" data-audience="user" data-title="Формулы и расчёты" data-group="Для пользователей">
         <h1>Формулы и расчёты</h1>
-        <p class="page-lead">Математические формулы и расчётные документы работают полностью офлайн.</p>
+        <p class="page-lead">Математические формулы LaTeX и расчётные документы работают полностью офлайн — без внешних CDN и скриптов.</p>
         <h2>Формулы LaTeX</h2>
-        <p>Внутри строки пишите <code>$E = mc^2$</code>, отдельным блоком <code>$$ ... $$</code>. Рендеринг идёт в нативный MathML в заметках, досках, слайдах и PDF.</p>
+        <p>Внутри строки пишите <code>$E = mc^2$</code>, отдельным блоком — <code>$$ ... $$</code>. Формулы рендерятся в нативный MathML в заметках, на досках, в презентациях и при экспорте в PDF.</p>
         <h2>Параметрические документы</h2>
-        <p>Задайте значения в блоке <code>```params</code> и подставляйте расчёты через <code>{{имя}}</code> или <code>{{= выражение}}</code> (поддерживаются <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>ROUND</code>, <code>ABS</code>, <code>IF</code>, <code>SQRT</code>):</p>
+        <p>Задайте переменные в блоке <code>```params</code> и подставляйте расчёты по тексту через <code>{{имя}}</code> или <code>{{= выражение}}</code>. Поддерживаются функции <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>ROUND</code>, <code>ABS</code>, <code>IF</code>, <code>SQRT</code> и защита от циклических ссылок (без <code>eval</code>):</p>
 <pre><code>```params
 цена = 1500
 месяцы = 12
-итого = цена * месяцы
+скидка = 0.1
+итого = ROUND(цена * месяцы * (1 - скидка), 2)
 ```
 
-Итого с запасом: {{= ROUND(итого * 1.1) }} ₽</code></pre>
+Итого за год: {{итого}} ₽ (среднее за квартал: {{= ROUND(итого / 4) }} ₽)</code></pre>
       </article>
 
       <!-- 5. Доски -->
-      <article class="doc-page" id="boards" data-title="Доски" data-group="Для пользователей">
+      <article class="doc-page" id="boards" data-audience="user" data-title="Доски" data-group="Для пользователей">
         <h1>Доски</h1>
-        <p class="page-lead">Бесконечный холст для схем, стикеров, карточек, формул и виджетов. Каждая доска хранится в обычном Markdown-файле.</p>
+        <p class="page-lead">Бесконечный холст для схем, стикеров, карточек, формул и виджетов. Каждая доска хранится в обычном Markdown-файле в папке <code>доски/</code>.</p>
         <ul>
-          <li><strong>Инструменты рисования</strong>: ручка, маркер, стикеры, карточки, стрелки между фигурами и палитра цветов.</li>
-          <li><strong>Комментарии на холсте</strong>: пины с текстом в любой точке доски.</li>
-          <li><strong>Страницы и вкладки</strong>: несколько страниц внутри одной доски и быстрое переключение сверху.</li>
+          <li><strong>Инструменты и оформление</strong>: ручка, маркер с настраиваемой толщиной штриха, стикеры, карточки, фигуры, стрелки-связи, цвет текста, толщина линий, поворот, жирный и курсив — всё сохраняется в Markdown без потерь.</li>
+          <li><strong>Комментарии на холсте</strong>: пины с текстовыми заметками в любой точке доски.</li>
+          <li><strong>Страницы и вкладки</strong>: несколько страниц внутри одной доски (деревом слева) и вкладки открытых досок сверху.</li>
         </ul>
       </article>
 
       <!-- 6. Презентации -->
-      <article class="doc-page" id="slides" data-title="Презентации" data-group="Для пользователей">
+      <article class="doc-page" id="slides" data-audience="user" data-title="Презентации" data-group="Для пользователей">
         <h1>Презентации</h1>
-        <p class="page-lead">Слайды формата 16:9 пишутся в Markdown; новый слайд отделяется строкой <code>---</code>.</p>
+        <p class="page-lead">Слайды формата 16:9 пишутся в Markdown (папка <code>презентации/</code>); новый слайд отделяется строкой <code>---</code>.</p>
         <ul>
-          <li><strong>Макеты слайдов</strong>: титульный, список, две колонки, крупная цифра, цитата, таблица и виджет из библиотеки.</li>
-          <li><strong>Таблицы, LaTeX и виджеты</strong>: работают прямо на слайде офлайн.</li>
-          <li><strong>Экспорт в PDF</strong>: выгружает каждый слайд на отдельную страницу через меню Файл или <code>⌘⇧E</code>.</li>
+          <li><strong>Макеты и сетка</strong>: титульный, список, две колонки (разделитель <code>:::</code>), крупная цифра, цитата, таблица, нумерованные списки и виджет из библиотеки.</li>
+          <li><strong>Диаграммы, таблицы и LaTeX</strong>: схемы Mermaid, GFM-таблицы, формулы MathML и статические HTML-виджеты рендерятся прямо на слайде офлайн.</li>
+          <li><strong>Режим показа и PDF</strong>: переключение «показ / markdown» в верхней строке и экспорт каждого слайда на отдельную страницу PDF через <code>⌘⇧E</code> / <code>Ctrl+Shift+E</code>.</li>
         </ul>
       </article>
 
       <!-- 7. Задачи и календарь -->
-      <article class="doc-page" id="tasks-calendar" data-title="Задачи и календарь" data-group="Для пользователей">
+      <article class="doc-page" id="tasks-calendar" data-audience="user" data-title="Задачи и календарь" data-group="Для пользователей">
         <h1>Задачи и календарь</h1>
-        <p class="page-lead">Строка вида <code>- [ ] созвон 📅 2026-12-15 14:00</code> в любой заметке автоматически появляется в разделе задач и в календаре.</p>
+        <p class="page-lead">Строка вида <code>- [ ] созвон !! 📅 2026-12-15 14:00–15:30</code> в любой заметке автоматически появляется в разделе задач и в календаре.</p>
         <ul>
-          <li><strong>Сетка дня, недели и месяца</strong>: перетаскивание событий, изменение длительности и отметка выполнения прямо в сетке.</li>
-          <li><strong>Apple Calendar и .ics</strong>: прямая синхронизация с Apple Calendar на macOS и экспорт в <code>.ics</code> на Windows.</li>
+          <li><strong>Группы и фильтры</strong>: сегодня (включая просроченные), на неделе, позже, без даты и готово. Отметка чекбокса правит только квадратик в исходном <code>.md</code> файле.</li>
+          <li><strong>Сетка дня, недели и месяца</strong>: перетаскивание событий (шаг 15 минут), растягивание длительности за нижний край, линия «сейчас» и карточка редактирования.</li>
+          <li><strong>Apple Calendar и .ics</strong>: на macOS — прямая синхронизация с Apple Calendar (EventKit) и наглядный статус доступа в Настройках; на Windows — встроенный календарь и экспорт в <code>.ics</code> для Календаря Windows и Outlook.</li>
+          <li><strong>Выбор папок</strong>: в Настройках → «Календарь» можно выбрать, из каких папок тянуть задачи.</li>
         </ul>
       </article>
 
       <!-- 8. Надиктовка и видео -->
-      <article class="doc-page" id="dictation-video" data-title="Надиктовка и видео" data-group="Для пользователей">
+      <article class="doc-page" id="dictation-video" data-audience="user" data-title="Надиктовка и видео" data-group="Для пользователей">
         <h1>Надиктовка и видео</h1>
-        <p class="page-lead">Распознавание речи идёт локально. Модели скачиваются один раз по вашему выбору в настройках.</p>
+        <p class="page-lead">Распознавание речи и расшифровка видео идут полностью локально. Модели скачиваются один раз по вашему выбору в Настройках → «Надиктовка».</p>
         <ul>
-          <li><strong>Глобальная надиктовка</strong>: <code>⌥ Space</code> на macOS (<code>Ctrl + Alt + Space</code> на Windows) отправляет распознанный текст в буфер или активное поле.</li>
-          <li><strong>GigaAM v3 и Whisper</strong>: GigaAM v3 для быстрого и точного русского, Whisper для 99 языков.</li>
-          <li><strong>Расшифровка видео и аудио</strong>: перетащите <code>.mp4</code>, <code>.mov</code>, <code>.mp3</code>, <code>.wav</code> или <code>.flac</code>, чтобы получить текст со спикерами и экспортом в <code>.srt</code>.</li>
+          <li><strong>Глобальная надиктовка</strong>: <code>⌥ Space</code> на macOS (<code>Ctrl + Alt + Space</code> на Windows, настраивается) работает в режиме «нажал — говоришь — нажал». Текст попадает в буфер обмена или сразу вставляется в активное поле.</li>
+          <li><strong>Модели речи</strong>: <strong>GigaAM v3</strong> (быстрый и точный русский с пунктуацией), <strong>Whisper small</strong> и <strong>Whisper large-v3 turbo</strong> (99 языков).</li>
+          <li><strong>Расшифровка видео и аудио</strong>: перетащите <code>.mp4</code>, <code>.mov</code>, <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code> или <code>.flac</code>. Отображается реальный прогресс по этапам (декодирование → загрузка модели → распознавание → спикеры), доступно переименование спикеров, папки расшифровок, экспорт в <code>.srt</code> и сохранение в заметку (<code>расшифровки/*.md</code>).</li>
         </ul>
       </article>
 
       <!-- 9. Синхронизация и сейф -->
-      <article class="doc-page" id="sync-safe" data-title="Синхронизация и сейф" data-group="Для пользователей">
-        <h1>Синхронизация и сейф</h1>
-        <p class="page-lead">Нет своего сервера и облачных аккаунтов. Сеть используется только для синхронизации с вашим приватным репозиторием GitHub и загрузки выбранных моделей.</p>
+      <article class="doc-page" id="sync-safe" data-audience="user" data-title="Синхронизация и сейф" data-group="Для пользователей">
+        <h1>Синхронизация, сейф и настройки</h1>
+        <p class="page-lead">Никаких аккаунтов разработчика и облачных серверов. Сеть используется только по вашему выбору — для приватного репозитория GitHub, загрузки моделей и проверки релизов.</p>
         <ul>
-          <li><strong>История правок в Git</strong>: автокоммиты, лента версий, откат любого файла в один клик и сохранение копий при конфликте.</li>
-          <li><strong>Сейф паролей и 2FA</strong>: логины, TOTP-коды и секреты хранятся зашифрованно отдельно от заметок. Touch ID / Windows Hello, автоочистка буфера и замок при сне.</li>
+          <li><strong>История правок в Git</strong>: автокоммиты по расписанию (по умолчанию раз в час), лента версий, граф коммитов, просмотр и откат отдельного файла в один клик. При конфликте между устройствами обе версии сохраняются рядом — текст никогда не теряется.</li>
+          <li><strong>GitHub без пароля</strong>: вход по одноразовому коду (Device Flow), автоматическое создание или подключение приватного репозитория <code>notes</code>.</li>
+          <li><strong>Сейф паролей и 2FA</strong>: пароли, коды TOTP и секреты хранятся зашифрованно отдельно от git-папки заметок. Открытие по Touch ID / Windows Hello или мастер-паролю, автоочистка буфера через 60 секунд, блокировка при сне, импорт из CSV (Chrome, Edge, Пароли iCloud) и быстрый доступ из трея.</li>
+          <li><strong>Настройка под себя</strong>: отключаемые разделы в Настройках без удаления файлов, встроенная офлайн-документация, плавное переключение светлой/тёмной темы и три языка интерфейса (RU / EN / SR).</li>
         </ul>
       </article>
 
       <!-- 10. Горячие клавиши -->
-      <article class="doc-page" id="shortcuts" data-title="Горячие клавиши" data-group="Для пользователей">
+      <article class="doc-page" id="shortcuts" data-audience="user" data-title="Горячие клавиши" data-group="Для пользователей">
         <h1>Горячие клавиши</h1>
-        <p class="page-lead">Все сочетания работают одинаково на macOS, Windows и в русской раскладке.</p>
+        <p class="page-lead">Все сочетания привязаны к физическим клавишам (<code>KeyboardEvent.code</code>) — работают одинаково на macOS, Windows и в русской раскладке. На экране блокировки и в модалках ввода глобальные хоткеи автоматически отключаются.</p>
         <table>
           <tbody>
-            <tr><td><kbd>⌘ K</kbd> / <kbd>Ctrl K</kbd></td><td>Поиск по заметкам, задачам, событиям и расшифровкам</td></tr>
-            <tr><td><kbd>⌘ N</kbd> / <kbd>Ctrl N</kbd></td><td>Новая заметка</td></tr>
+            <tr><td><kbd>⌘ K</kbd> / <kbd>Ctrl K</kbd></td><td>Общий поиск по заметкам, задачам, событиям и расшифровкам</td></tr>
+            <tr><td><kbd>⌘ N</kbd> / <kbd>Ctrl N</kbd></td><td>Новая заметка (или главное действие активного раздела)</td></tr>
             <tr><td><kbd>⌘ W</kbd> / <kbd>Ctrl W</kbd></td><td>Закрыть текущую вкладку</td></tr>
             <tr><td><kbd>⌘ ⇧ E</kbd> / <kbd>Ctrl ⇧ E</kbd></td><td>Экспорт заметки или презентации в PDF</td></tr>
-            <tr><td><kbd>⌘ Z</kbd> / <kbd>Ctrl Z</kbd></td><td>Отмена удаления, переноса и действий с файлами</td></tr>
-            <tr><td><kbd>⌥ Space</kbd> / <kbd>Ctrl Alt Space</kbd></td><td>Надиктовка в любом приложении</td></tr>
+            <tr><td><kbd>⌘ Z</kbd> / <kbd>Ctrl Z</kbd></td><td>Отмена удаления (возврат из Корзины), переноса, дубля и отметки задачи</td></tr>
+            <tr><td><kbd>⌘ T</kbd> / <kbd>Ctrl T</kbd></td><td>Перейти на «сегодня» в календаре</td></tr>
+            <tr><td><kbd>⌥ Space</kbd> / <kbd>Ctrl Alt Space</kbd></td><td>Глобальная надиктовка в любом приложении</td></tr>
           </tbody>
         </table>
       </article>
 
-      <!-- 11. Формат хранилища -->
-      <article class="doc-page" id="dev-format" data-title="Формат хранилища" data-group="Для разработчиков">
-        <h1>Формат хранилища</h1>
-        <p class="page-lead">Всё хранилище описано открытым Markdown, чтобы можно было писать свои скрипты и интеграции без бинарных баз.</p>
+      <!-- 11. DEV: Архитектура -->
+      <article class="doc-page" id="dev-arch" data-audience="dev" data-title="Архитектура" data-group="Для разработчиков">
+        <h1>Архитектура</h1>
+        <p class="page-lead">&lt;notes&gt; построен на стеке <strong>Tauri 2 (Rust + TypeScript + Vite)</strong> с единой кодовой базой для macOS и Windows в каталоге <code>desktop/</code>.</p>
+        <h2>Структура монорепозитория</h2>
+<pre><code>desktop/
+├── core/         # кроссплатформенное Rust-ядро (vault, git, tasks, ics, search, templates, safe, mcp)
+├── speech/       # локальное распознавание речи (sherpa-onnx: GigaAM / Whisper, спикеры, symphonia)
+├── embed/        # локальные векторные эмбеддинги (candle, multilingual-e5-small)
+├── src-tauri/    # оболочка Tauri 2: IPC-команды, watcher, трей, и слой platform/ (macOS / Windows)
+└── src/          # общий интерфейс TypeScript + CSS + WebGL-стекло (@edinstvo/glass)</code></pre>
+        <h2>Ключевые принципы</h2>
         <ul>
-          <li><strong>Заметки</strong>: обычные <code>.md</code> файлы UTF-8 с сохранением переводов строк.</li>
-          <li><strong>Задачи</strong>: <code>- [ ] текст 📅 YYYY-MM-DD</code> или <code>- [ ] текст 📅 YYYY-MM-DD HH:MM</code>.</li>
-          <li><strong>Специальные блоки</strong>: fenced-блоки <code>params</code>, <code>compare</code>, <code>widget</code>, <code>mermaid</code> и <code>html</code>.</li>
+          <li><strong>Local-first без проприетарной БД</strong>: источник правды — обычные <code>.md</code> файлы на диске. Кэш, индекс и модели хранятся в системной директории данных приложения и полностью пересобираются.</li>
+          <li><strong>Изоляция платформенного кода</strong>: крейт <code>notes-core</code> не зависит от ОС. Всё системное (Keychain / Credential Manager, Touch ID / Windows Hello, EventKit, хоткеи, вставка, автозапуск) вынесено за трейты в <code>src-tauri/src/platform/</code>.</li>
+          <li><strong>Ленивая загрузка разделов</strong>: тяжёлые модули интерфейса (доски, презентации, календарь, настройки, встроенная документация, MCP, сейф) подгружаются динамически для быстрого старта.</li>
         </ul>
       </article>
 
-      <!-- 12. Свои виджеты и MCP -->
-      <article class="doc-page" id="dev-widgets" data-title="Свои виджеты и MCP" data-group="Для разработчиков">
-        <h1>Свои виджеты и MCP</h1>
-        <p class="page-lead">Создавайте локальные HTML-виджеты вручную или поручите это Claude, Codex или Cursor через встроенный MCP-сервер.</p>
-        <h2>Как устроен виджет</h2>
-        <p>Виджет запускается в изолированном sandbox iframe с выключенной сетью по умолчанию. Внутрь пробрасываются CSS-токены темы (<code>--ink</code>, <code>--muted</code>, <code>--bg</code>, <code>--surface</code>, <code>--line</code>, <code>--accent</code>) и классы <code>.n-card</code>, <code>.n-row</code>, <code>.n-input</code>, <code>.n-pill</code>.</p>
+      <!-- 12. DEV: Формат хранилища -->
+      <article class="doc-page" id="dev-format" data-audience="dev" data-title="Формат хранилища" data-group="Для разработчиков">
+        <h1>Формат хранилища</h1>
+        <p class="page-lead">Всё хранилище описано открытым UTF-8 Markdown, чтобы вы могли писать собственные скрипты, синхронизаторы и интеграции без бинарных баз.</p>
+        <h2>Заметки, теги и ссылки</h2>
+        <ul>
+          <li><strong>Концы строк</strong>: при записи сохраняется исходный формат файла (LF остаётся LF, CRLF остаётся CRLF). В локальном <code>.git/config</code> хранилища выставляется <code>core.autocrlf = false</code>.</li>
+          <li><strong>Кроссплатформенность имён</strong>: пути сравниваются с учётом нормализации Unicode (NFD macOS ↔ NFC Windows); имена с запрещёнными символами Windows валидируются без молчаливого переименования чужих файлов.</li>
+          <li><strong>Теги в frontmatter</strong>: хранятся в YAML-шапке заметки (например, <code>tags: [работа, дизайн]</code>); автотеги из обычного текста не создаются.</li>
+          <li><strong>Связанные фрагменты</strong>: ссылки <code>[[путь/к/заметке]]</code>, якоря блоков <code>^block-id</code> в конце абзаца или таблицы и живые вставки <code>![[заметка^block-id]]</code> с защитой от циклов.</li>
+        </ul>
+        <h2>Задачи и служебные папки</h2>
+        <ul>
+          <li><strong>Синтаксис задач</strong>: <code>- [ ] текст 📅 YYYY-MM-DD</code>, <code>- [ ] текст 📅 YYYY-MM-DD HH:MM</code> или <code>HH:MM–HH:MM</code>, приоритет — <code>!!</code>, выполнено — <code>- [x]</code>.</li>
+          <li><strong>Служебные корневые папки</strong>: <code>доски/</code>, <code>презентации/</code>, <code>виджеты/</code>, <code>расшифровки/</code>, <code>шаблоны/</code>, <code>разделы/</code> — скрываются из корневого дерева заметок и защищены от случайной перезаписи.</li>
+          <li><strong>Fenced-блоки</strong>: <code>params</code>, <code>compare</code>, <code>widget</code> (поддерживает поля <code>id</code>, <code>width</code>, <code>height</code>, <code>state</code>), <code>mermaid</code> и <code>html</code>.</li>
+        </ul>
+      </article>
+
+      <!-- 13. DEV: Свои виджеты и разделы -->
+      <article class="doc-page" id="dev-widgets" data-audience="dev" data-title="Свои виджеты и разделы" data-group="Для разработчиков">
+        <h1>Свои виджеты и разделы</h1>
+        <p class="page-lead">Расширяйте &lt;notes&gt; локальными HTML-виджетами в <code>виджеты/*.md</code> и подключаемыми пользовательскими разделами в <code>разделы/*.md</code>.</p>
+        <h2>Песочница и API виджета</h2>
+        <p>Каждый виджет исполняется в изолированном <code>iframe sandbox="allow-scripts"</code> со строгим CSP <code>default-src 'none'</code> по умолчанию (сеть открывается только при явном <code>network: true</code> в шапке файла). Внутрь автоматически пробрасываются токены активной светлой/тёмной темы (<code>--ink</code>, <code>--muted</code>, <code>--bg</code>, <code>--surface</code>, <code>--line</code>, <code>--accent</code>) и UI-классы <code>.n-card</code>, <code>.n-row</code>, <code>.n-input</code>, <code>.n-pill</code>.</p>
 <pre><code># счётчик
 
 version: 1.0
@@ -324,24 +382,73 @@ description: Простой счётчик с сохранением состо�
   draw();
 &lt;/script&gt;
 ```</code></pre>
-        <h2>Подключение MCP-сервера</h2>
-        <p>Приложение запускается в режиме MCP флагом <code>--mcp</code> (конфиг копируется в разделе MCP внутри приложения):</p>
-<pre><code>search_notes · list_notes · read_note · create_note
-list_tasks   · add_task
-list_widgets · read_widget · create_widget · insert_widget</code></pre>
+        <h2>Вставка в заметку и размеры</h2>
+<pre><code>```widget
+id: счётчик
+width: 560
+height: 260
+state: {"n": 3}
+```</code></pre>
+        <p>Ширина ограничивается диапазоном <code>240–824 px</code>, высота — <code>80–720 px</code>; при изменении размеров через ручки или пресеты S/M/L/Авто поле <code>state</code> сохраняется без потерь.</p>
       </article>
 
-      <!-- 13. Сборка из исходников -->
-      <article class="doc-page" id="dev-build" data-title="Сборка из исходников" data-group="Для разработчиков">
+      <!-- 14. DEV: MCP-сервер и AI-навыки -->
+      <article class="doc-page" id="dev-mcp" data-audience="dev" data-title="MCP-сервер и AI-навыки" data-group="Для разработчиков">
+        <h1>MCP-сервер и AI-навыки</h1>
+        <p class="page-lead">Встроенный MCP-сервер запускается флагом <code>--mcp</code> по stdio без открытия графического окна. Готовую команду подключения для Claude Code, Codex и Cursor можно скопировать в разделе «MCP» внутри приложения.</p>
+        <h2>Доступные инструменты MCP</h2>
+        <table>
+          <tr><th>Группа</th><th>Инструменты</th></tr>
+          <tr><td>Заметки</td><td><code>search_notes</code>, <code>list_notes</code>, <code>read_note</code>, <code>create_note</code>, редактирование с защитой от конфликта версий</td></tr>
+          <tr><td>Задачи</td><td><code>list_tasks</code>, <code>add_task</code>, обновление статуса и параметров задач</td></tr>
+          <tr><td>Виджеты</td><td><code>list_widgets</code>, <code>read_widget</code>, <code>create_widget</code>, <code>insert_widget</code></td></tr>
+        </table>
+        <h2>Границы доступа и журнал</h2>
+        <ul>
+          <li><strong>Песочница хранилища</strong>: доступны только <code>.md</code> файлы внутри выбранной папки; скрытые dot-пути (<code>.git</code>, <code>.safe</code>) и симлинки/junction наружу строго отклоняются.</li>
+          <li><strong>Контроль пользователя</strong>: в настройках MCP можно включить режим «только чтение» и указать закрытые папки, недоступные агентам.</li>
+          <li><strong>Приватный журнал</strong>: фиксирует вызовы инструментов и оценку объёма контекста без сохранения текста ваших заметок.</li>
+          <li><strong>Каталог AI-навыков</strong>: 10 категорий готовых навыков (учёба, работа, аналитика, планирование, творчество, разработка, SVG-диаграммы и виджеты).</li>
+        </ul>
+      </article>
+
+      <!-- 15. DEV: Безопасность и приватность -->
+      <article class="doc-page" id="dev-security" data-audience="dev" data-title="Безопасность и приватность" data-group="Для разработчиков">
+        <h1>Безопасность и приватность</h1>
+        <p class="page-lead">Модель безопасности строится на минимальной поверхности атаки: локальные файлы, отсутствие собственного бэкенда и изоляция секретов.</p>
+        <ul>
+          <li><strong>Сетевая активность</strong>: приложение не отправляет телеметрию и не требует аккаунтов. Исходящие запросы идут только на GitHub (если вы сами включили синхронизацию или проверку релизов) и на загрузку выбранных вами открытых моделей речи.</li>
+          <li><strong>Хранение секретов</strong>: токен GitHub (Device Flow), хеш пинкода и ключи Сейфа хранятся в системном хранилище ОС (macOS Keychain / Secure Enclave, Windows Credential Manager / Windows Hello). Глобальный <code>~/.gitconfig</code> и <code>~/.ssh</code> не читаются и не изменяются.</li>
+          <li><strong>Шифрование Сейфа</strong>: записи паролей и 2FA-кодов шифруются локально (<code>PBKDF2-HMAC-SHA256</code> 600 000 итераций + <code>AES-256-GCM</code> с уникальной солью и nonce на каждую запись) и хранятся вне git-папки заметок с очисткой ключей в памяти при блокировке.</li>
+          <li><strong>Проверка обновлений</strong>: обращается только к публичному GitHub Releases API репозитория, проверяет домен ссылок загрузки и сравнивает версии по SemVer без автоматического скачивания исполняемых файлов.</li>
+        </ul>
+      </article>
+
+      <!-- 16. DEV: Сборка из исходников -->
+      <article class="doc-page" id="dev-build" data-audience="dev" data-title="Сборка из исходников" data-group="Для разработчиков">
         <h1>Сборка из исходников</h1>
-        <p class="page-lead">Открытый код под лицензией MIT. Общая версия для macOS и Windows лежит в <code>desktop/</code> (ядро на Rust в <code>desktop/core</code>, интерфейс на TypeScript + Vite в <code>desktop/src</code>).</p>
+        <p class="page-lead">Открытый код под лицензией MIT. Для сборки нужны <strong>Rust (stable)</strong>, <strong>Node.js 22/24</strong> и (на macOS) <strong>Xcode Command Line Tools</strong>.</p>
+        <h2>Клонирование и тесты (macOS / Linux)</h2>
 <pre><code>git clone https://github.com/EdinstvoAI/-notes-.git notes
 cd notes/desktop
 npm ci
 npm run build
 node --test tests/editor.test.mjs
-cargo test --manifest-path src-tauri/Cargo.toml -p notes-core</code></pre>
-        <p>Сборка установщика: <code>npx tauri build --bundles dmg</code> на macOS или <code>npx tauri build --bundles nsis</code> на Windows.</p>
+cargo test -p notes-core</code></pre>
+        <h2>Клонирование на Windows</h2>
+        <p>В корне репозитория есть служебные папки старой Swift-версии с символами <code>&lt; &gt;</code>, которые NTFS не допускает. Используйте <code>sparse-checkout</code> (как в CI):</p>
+<pre><code>mkdir notes &amp;&amp; cd notes
+git init &amp;&amp; git remote add origin https://github.com/EdinstvoAI/-notes-.git
+git config core.protectNTFS false
+git sparse-checkout set desktop docs
+git fetch --depth 1 origin Production/Multi
+git checkout FETCH_HEAD</code></pre>
+        <h2>Сборка установщиков</h2>
+        <ul>
+          <li><strong>macOS (Apple Silicon)</strong>: <code>npx tauri build --bundles dmg</code> — использует локальную ad-hoc подпись (<code>signingIdentity: "-"</code>), Apple ID не требуется. Перед публикацией убедитесь, что <code>otool -L target/release/notes-desktop</code> не ссылается на <code>/opt/homebrew</code> или <code>/usr/local</code>.</li>
+          <li><strong>Windows (x64)</strong>: <code>npx tauri build --bundles nsis</code> — собирает установщик <code>target/release/bundle/nsis/*-setup.exe</code>.</li>
+          <li><strong>UI-тур</strong>: <code>python3 desktop/tests/ui-tour.py --os macos|windows --theme light --out build/ui-tour</code> проверяет онбординг и все разделы без ошибок консоли.</li>
+        </ul>
       </article>
 
       <footer class="page-footer" id="page-footer"></footer>

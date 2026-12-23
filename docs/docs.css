@@ -194,6 +194,34 @@ header.docs-header {
 :root[data-theme="light"] .sun { opacity: 1; transform: none; }
 .menu-btn { display: none; }
 
+/* Audience switcher (Пользователям / Разработчикам) */
+.audience-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.audience-btn {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background .18s var(--ease-ui), color .18s var(--ease-ui), box-shadow .18s var(--ease-ui);
+}
+.audience-btn:hover { color: var(--text); }
+.audience-btn.active {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--line);
+}
+.nav-group[hidden] { display: none; }
+
 /* 3-Column Framed Layout */
 .layout {
   position: relative;
