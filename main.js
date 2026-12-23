@@ -100,7 +100,7 @@ document.addEventListener("click", async (event) => {
         document.head.append(document.importNode(fl, true));
       }
     }
-    await ensureStylesheet("/docs/docs.css?v=202");
+    await ensureStylesheet("/docs/docs.css?v=203");
     const langNow = document.documentElement.lang || "ru";
     const targetUrl = new URL(link.href, location.origin);
     if (langNow !== "ru" && !targetUrl.searchParams.has("lang")) targetUrl.searchParams.set("lang", langNow);
@@ -118,7 +118,7 @@ document.addEventListener("click", async (event) => {
       document.body.replaceChildren(...bodyClone.childNodes);
       history.pushState(null, "", targetUrl.pathname + targetUrl.search + targetUrl.hash);
       window.scrollTo({ top: 0, behavior: "instant" });
-      void import("/docs/docs.js?v=202");
+      void import("/docs/docs.js?v=203");
     }, 640);
   } catch {
     location.href = link.href;

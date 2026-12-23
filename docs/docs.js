@@ -103,6 +103,7 @@ function showPage(id, pushHash = true) {
     history.replaceState(null, "", `#${activeId}`);
   }
   sidebar?.classList.remove("open");
+  menuBtn?.setAttribute("aria-expanded", "false");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
