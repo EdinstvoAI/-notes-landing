@@ -1,9 +1,9 @@
 """RU -> EN / SR translations for index.html (used by scripts/build-langs.py)."""
 
 TRANSLATIONS = {
-    "Заметки в обычных файлах, всё остальное рядом:": {
-        "en": "Notes in plain files, everything else nearby:",
-        "sr": "Beleške u običnim fajlovima, sve ostalo pored:",
+    "Заметки в обычных файлах, всё остальное рядом": {
+        "en": "Notes in plain files, everything else nearby",
+        "sr": "Beleške u običnim fajlovima, sve ostalo pored",
     },
     "Markdown в твоей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP,": {
         "en": "Markdown in your folder, local voice dictation, calendar tasks, boards, slides, password safe and MCP,",
