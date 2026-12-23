@@ -235,7 +235,7 @@ const winMore = document.getElementById("win-more-btn");
 const winRun = document.getElementById("win-run-btn");
 winMore?.addEventListener("click", () => {
   if (winRun) winRun.hidden = false;
-  winMore.textContent = "Приложение: notes_2.4.0_x64-setup.exe | Издатель: Неизвестный издатель";
+  winMore.textContent = "Приложение: notes_2.4.2_x64-setup.exe | Издатель: Неизвестный издатель";
 });
 winRun?.addEventListener("click", () => { winRun.textContent = "Готово, установщик запущен"; });
 
