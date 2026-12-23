@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Документация / &lt;notes&gt; v2.3.0</title>
-  <meta name="description" content="Документация и установка <notes> 2.3.0 для macOS и Windows: заметки в Markdown, теги, связанные фрагменты, диаграммы, доски, презентации, виджеты, MCP, календарь, надиктовка, сейф и git.">
+  <title>Документация / &lt;notes&gt; v2.4.0</title>
+  <meta name="description" content="Документация и установка <notes> 2.4.0 для macOS и Windows: заметки в Markdown, теги, связанные фрагменты, диаграммы, доски, презентации, виджеты, MCP, календарь, надиктовка, сейф и git.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="docs.css?v=230">
-  <script type="module" src="docs.js?v=230"></script>
+  <link rel="stylesheet" href="docs.css?v=240">
+  <script type="module" src="docs.js?v=240"></script>
 </head>
 <body>
   <header class="docs-header">
@@ -25,7 +25,7 @@
         <img class="logo-word theme-light-only" src="../assets/icons/logo-black.png" alt="<notes>" height="15">
         <img class="logo-word theme-dark-only" src="../assets/icons/logo-white.png" alt="<notes>" height="15">
       </a>
-      <a class="version" href="#start" title="Версия v2.3.0">v2.3.0</a>
+      <a class="version" href="#start" title="Версия v2.4.0">v2.4.0</a>
     </div>
     <button class="search-open" id="open-search" type="button" aria-label="Поиск по документации">
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -53,8 +53,8 @@
         <section class="nav-group">
           <h2 class="nav-caption"><svg viewBox="0 0 24 24"><path d="M5 19c2-6 6-10 14-14-4 8-8 12-14 14Zm0 0 3-1M9 11l4 4"/></svg><span>Быстрый старт</span></h2>
           <ul>
-            <li><a class="nav-link active" href="#start" data-group="Быстрый старт"><span>Введение</span><span class="ver-chip">2.3.0</span></a></li>
-            <li><a class="nav-link" href="#install" data-group="Быстрый старт"><span>Установка</span><span class="ver-chip">2.3.0</span></a></li>
+            <li><a class="nav-link active" href="#start" data-group="Быстрый старт"><span>Введение</span><span class="ver-chip">2.4.0</span></a></li>
+            <li><a class="nav-link" href="#install" data-group="Быстрый старт"><span>Установка</span><span class="ver-chip">2.4.0</span></a></li>
           </ul>
         </section>
         <section class="nav-group">
@@ -100,21 +100,22 @@
         </div>
         <p class="page-lead">&lt;notes&gt; открытое приложение для заметок на macOS и Windows. Все заметки, доски, презентации и виджеты хранятся обычными файлами <code>.md</code> в вашей папке, без закрытой базы и подписок.</p>
         <div class="start">
-          <a class="primary" href="#install">Установить v2.3.0</a>
+          <a class="primary" href="#install">Установить v2.4.0</a>
           <a href="#dev-widgets">Виджеты и MCP</a>
           <a href="https://github.com/EdinstvoAI/-notes-/releases">Релизы на GitHub</a>
         </div>
 
-        <h2 id="whats-new">Что нового <span class="ver-chip">2.3.0</span></h2>
+        <h2 id="whats-new">Что нового <span class="ver-chip">2.4.0</span></h2>
         <table>
           <tr><th>Обновление</th><th>Что изменилось</th></tr>
-          <tr><td>Отключаемые разделы</td><td>Скрывайте и включайте дополнительные разделы в Настройках без удаления файлов; поддержка пользовательских разделов.</td></tr>
-          <tr><td>Встроенная документация</td><td>Полноценная офлайн-справка внутри приложения (Настройки → Документация) с мгновенным поиском.</td></tr>
-          <tr><td>Полный перевод EN / SR</td><td>Синхронизированная локализация на английский и сербский для всех новых экранов, настроек, досок, слайдов, виджетов и обновлений.</td></tr>
+          <tr><td>Папки и автосохранение</td><td>Исправлено переименование папок в хранилище, перенос их тегов и устранены гонки автосохранения при быстром переключении заметок.</td></tr>
+          <tr><td>Прогресс расшифровки</td><td>Отображение реальных этапов и процентов при расшифровке видео/аудио и определении спикеров.</td></tr>
+          <tr><td>Надёжность Rust-ядра</td><td>Исправлен экспорт <code>.ics</code> для времени вида <code>9:00</code> и усилена фильтрация служебных файлов в наблюдателе.</td></tr>
+          <tr><td>Модалки, хоткеи и UI</td><td>Стеклянная модалка ввода вместо системного prompt, блокировка хоткеев поверх экрана входа и более чёткое отделение правой панели.</td></tr>
         </table>
 
         <div class="cards">
-          <a href="#install"><b>Установка v2.3.0</b><span>Пошаговая инструкция для macOS (.dmg) и Windows (.exe) с разбором первого запуска.</span></a>
+          <a href="#install"><b>Установка v2.4.0</b><span>Пошаговая инструкция для macOS (.dmg) и Windows (.exe) с разбором первого запуска.</span></a>
           <a href="#notes"><b>Заметки и Markdown</b><span>Графические таблицы, сравнение картинок, схемы Mermaid и экспорт в PDF.</span></a>
           <a href="#sync-safe"><b>Синхронизация и сейф</b><span>История правок в Git/GitHub, Touch ID, Windows Hello и 2FA-коды.</span></a>
           <a href="#dev-widgets"><b>Свои виджеты и MCP</b><span>Локальные HTML-виджеты в песочнице и подключение Claude, Codex, Cursor.</span></a>
@@ -123,7 +124,7 @@
 
       <!-- 2. Установка -->
       <article class="doc-page" id="install" data-title="Установка" data-group="Быстрый старт">
-        <h1>Установка v2.3.0</h1>
+        <h1>Установка v2.4.0</h1>
         <p class="page-lead">Выберите вашу систему. Ниже показан каждый шаг установки и первого запуска приложения на macOS и Windows.</p>
 
         <div class="os-switch" role="tablist">
@@ -135,7 +136,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Откройте образ .dmg и перетащите приложение в Программы</b></div>
-              <p>Скачайте <code>notes_2.3.0_aarch64.dmg</code> со страницы релиза и перетащите <code>notes.app</code> в папку <code>Applications</code>.</p>
+              <p>Скачайте <code>notes_2.4.0_aarch64.dmg</code> со страницы релиза и перетащите <code>notes.app</code> в папку <code>Applications</code>.</p>
             </div>
             <div class="step-card">
               <div class="step-head"><span class="step-num">2</span><b>Первый запуск: разрешите открытие в Системных настройках</b></div>
@@ -156,7 +157,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Скачайте и запустите установщик .exe</b></div>
-              <p>Загрузите <code>notes_2.3.0_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
+              <p>Загрузите <code>notes_2.4.0_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
             </div>
             <div class="step-card">
               <div class="step-head"><span class="step-num">2</span><b>Пройдите окно Windows SmartScreen</b></div>
@@ -179,7 +180,7 @@
         </div>
 
         <div class="start" style="margin-top:22px">
-          <a class="primary" href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.3.0" target="_blank" rel="noreferrer">Скачать v2.3.0 на GitHub</a>
+          <a class="primary" href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.4.0" target="_blank" rel="noreferrer">Скачать v2.4.0 на GitHub</a>
         </div>
       </article>
 
