@@ -55,6 +55,42 @@ function hydrateDownloadButton() {
 
 hydrateDownloadButton();
 
+// Если пришли из /docs/ с боковым переходом — плавно убираем шторку до конца вправо
+(function finishSlideIn() {
+  const dir = (() => { try { const v = sessionStorage.getItem("notesSlide"); sessionStorage.removeItem("notesSlide"); return v; } catch { return null; } })();
+  if (!dir || reducedMotion()) return;
+  const curtain = document.createElement("div");
+  curtain.className = "page-curtain";
+  curtain.style.transform = "translateX(0)";
+  document.documentElement.append(curtain);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    curtain.style.transition = "transform 460ms cubic-bezier(.22, 1, .36, 1)";
+    curtain.style.transform = dir === "back" ? "translateX(-100%)" : "translateX(100%)";
+    curtain.addEventListener("transitionend", () => curtain.remove(), { once: true });
+    setTimeout(() => curtain.remove(), 600);
+  }));
+})();
+
+// Плавный боковой переход в /docs/ (слева направо до самого конца)
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="/docs/"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (reducedMotion()) return;
+  event.preventDefault();
+  try { sessionStorage.setItem("notesSlide", "forward"); } catch {}
+  const curtain = document.createElement("div");
+  curtain.className = "page-curtain";
+  curtain.style.transform = "translateX(-100%)";
+  document.documentElement.append(curtain);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    curtain.style.transition = "transform 340ms cubic-bezier(.22, 1, .36, 1)";
+    curtain.style.transform = "translateX(0)";
+    const go = () => { location.href = link.href; };
+    curtain.addEventListener("transitionend", go, { once: true });
+    setTimeout(go, 420);
+  }));
+});
+
 // Smooth in-place language switch (RU / EN / SR) expanding straight from the clicked button
 let langInFlight = false;
 document.addEventListener("click", async (event) => {

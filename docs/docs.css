@@ -722,6 +722,26 @@ kbd {
 .search-hit b { font-size: 13.5px; font-weight: 500; color: var(--text); }
 .search-hit small { font-size: 12px; color: var(--muted); }
 
+/* Плавный боковой переход при навигации / <-> /docs/ */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  pointer-events: none;
+  will-change: transform;
+  box-shadow: 24px 0 60px rgba(0, 0, 0, 0.16), -24px 0 60px rgba(0, 0, 0, 0.16);
+}
+.page-curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--line);
+}
+
 @media (max-width: 1080px) {
   .layout { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
   .toc { display: none; }

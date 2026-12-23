@@ -6,9 +6,40 @@ const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").match
 const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches);
 root.dataset.mode = isDark() ? "dark" : "light";
 
-document.querySelector(".logo")?.addEventListener("click", () => {
+// Если пришли с главной — плавно уводим шторку до конца вправо
+(function finishSlideIn() {
+  const dir = (() => { try { const v = sessionStorage.getItem("notesSlide"); sessionStorage.removeItem("notesSlide"); return v; } catch { return null; } })();
+  if (!dir || reducedMotion()) return;
+  const curtain = document.createElement("div");
+  curtain.className = "page-curtain";
+  curtain.style.transform = "translateX(0)";
+  document.documentElement.append(curtain);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    curtain.style.transition = "transform 460ms cubic-bezier(.22, 1, .36, 1)";
+    curtain.style.transform = "translateX(100%)";
+    curtain.addEventListener("transitionend", () => curtain.remove(), { once: true });
+    setTimeout(() => curtain.remove(), 600);
+  }));
+})();
+
+document.querySelector(".logo")?.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
   const home = currentLang === "ru" ? "/" : `/${currentLang}/`;
-  document.querySelector(".logo")?.setAttribute("href", home);
+  e.currentTarget.setAttribute("href", home);
+  if (reducedMotion()) return;
+  e.preventDefault();
+  try { sessionStorage.setItem("notesSlide", "back"); } catch {}
+  const curtain = document.createElement("div");
+  curtain.className = "page-curtain";
+  curtain.style.transform = "translateX(100%)";
+  document.documentElement.append(curtain);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    curtain.style.transition = "transform 340ms cubic-bezier(.22, 1, .36, 1)";
+    curtain.style.transform = "translateX(0)";
+    const go = () => { location.href = home; };
+    curtain.addEventListener("transitionend", go, { once: true });
+    setTimeout(go, 420);
+  }));
 });
 
 function runCircularWipe(anchor, mutate, duration = 640) {
