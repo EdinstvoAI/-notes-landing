@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>&lt;notes&gt; - заметки в markdown, диктовка голосом и задачи</title>
-  <meta name="description" content="Приложение для заметок, которое не мешает думать: markdown-файлы в вашей папке, диктовка голосом, задачи в календаре, умный поиск.">
+  <title>&lt;notes&gt; — Заметки в обычных файлах, всё остальное рядом</title>
+  <meta name="description" content="Открытое приложение заметок для macOS и Windows: обычные файлы .md в вашей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP.">
   <link rel="canonical" href="https://notes.makark.ru/">
   <link rel="alternate" hreflang="ru" href="https://notes.makark.ru/">
   <link rel="alternate" hreflang="en" href="https://notes.makark.ru/en/">
   <link rel="alternate" hreflang="sr" href="https://notes.makark.ru/sr/">
   <link rel="alternate" hreflang="x-default" href="https://notes.makark.ru/">
-  <meta name="theme-color" content="#e54d33">
+  <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="google-site-verification" content="zvwFkJlDZwr8OYDx5CRDWOUhfa1DH-pNKbm4_YgaDCc">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -20,8 +21,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="<notes>">
   <meta property="og:url" content="https://notes.makark.ru/">
-  <meta property="og:title" content="<notes> - заметки в markdown, диктовка голосом и задачи">
-  <meta property="og:description" content="Приложение для заметок, которое не мешает думать: markdown-файлы в вашей папке, диктовка голосом, задачи в календаре, умный поиск.">
+  <meta property="og:title" content="<notes> — Заметки в обычных файлах, всё остальное рядом">
+  <meta property="og:description" content="Открытое приложение заметок для macOS и Windows: обычные файлы .md в вашей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP.">
   <meta property="og:image" content="https://notes.makark.ru/assets/img/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,158 +37,113 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "<notes>",
+    "softwareVersion": "2.0.1",
     "url": "https://notes.makark.ru/",
     "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "macOS",
+    "operatingSystem": "macOS, Windows",
     "inLanguage": ["ru", "en", "sr"],
-    "description": "Приложение для заметок, которое не мешает думать: markdown-файлы в вашей папке, задачи в календаре, семантический поиск, локальная диктовка, шаблоны, история изменений через github.",
-    "featureList": [
-      "Markdown-файлы в вашей папке",
-      "Задачи в Apple Calendar",
-      "Семантический поиск",
-      "Локальная диктовка с таймкодами и спикерами",
-      "Шаблоны заметок",
-      "История изменений и GitHub"
-    ]
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/EdinstvoAI/-notes-",
+    "description": "Открытое приложение заметок для macOS и Windows: обычные файлы .md в вашей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
-  <link rel="preload" href="assets/fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/MartianGrotesk-xWdUlt.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="module" src="main.js"></script>
 </head>
-<body>
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span>✦пароли ✦ коды 2fa ✦ надиктовка ✦ поиск по смыслу ✦ расшифровка ✦ задачи ✦ история правок ✦</span>
-      <span>✦пароли ✦ коды 2fa ✦ надиктовка ✦ поиск по смыслу ✦ расшифровка ✦ задачи ✦ история правок ✦</span>
+<body class="rs-body">
+<div class="rs-wrap">
+  <header class="rs-header anim-in" style="--delay:0ms">
+    <a class="app-icon" href="/" aria-label="<notes>">
+      <img src="assets/icons/icon-192.png" alt="<notes>" width="64" height="64">
+    </a>
+    <div class="rs-top-tools">
+      <button class="rs-theme" type="button" aria-label="Сменить тему">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="rs-lang" href="/" aria-current="page">RU</a>
+      <a class="rs-lang" href="/en/">EN</a>
+      <a class="rs-lang" href="/sr/">SR</a>
     </div>
-  </div>
+  </header>
 
-  <main class="page">
-    <header class="nav">
-      <span class="nav__art" aria-hidden="true"></span>
-      <a class="nav__logo" href="#">&lt;notes&gt;</a>
-      <nav class="nav__links">
-        <a href="#notes">Заметки</a>
-        <a href="#voice">Диктовка</a>
-        <a href="#search">Поиск</a>
-        <a href="#security">Сейф</a>
-        <a href="#mcp">Интеграции</a>
-        <a href="#history">История</a>
-        <a href="/docs/">Документация</a>
-      </nav>
-    </header>
+  <section class="rs-hero">
+    <h1 class="anim-in" style="--delay:60ms">Заметки в обычных файлах, всё остальное рядом — <span class="rs-brand-inline">&lt;notes&gt;</span></h1>
+    <p class="rs-lead anim-in" style="--delay:120ms">Markdown в твоей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP — <strong>без своего облака</strong> и <strong>подписок</strong>.</p>
 
-    <div class="top">
-      <section class="hero">
-        <svg class="hero__path" viewBox="0 0 1920 712" aria-hidden="true">
-          <path id="loop" d="M117 176 H1803 A62 62 0 0 1 1865 238 V244 A62 62 0 0 1 1803 306 H117 A62 62 0 0 1 55 244 V238 A62 62 0 0 1 117 176 Z" fill="none"/>
-          <text><textPath href="#loop" class="js-path">все что в голове - в одном месте</textPath></text>
-          <text><textPath href="#loop" class="js-path">все что в голове - в одном месте</textPath></text>
-        </svg>
-        <h1 class="hero__title">
-          <span class="js-place">место для</span>
-          <span class="hero__word"><span class="js-word">мыслей</span></span>
-        </h1>
-        <a class="hero__download" href="/docs/#install">Скачать</a>
-        <span class="hero__os">macOS · Windows</span>
-      </section>
-
-      <section class="sheet scroll-scene" id="notes">
-        <div class="scene-frame"><p class="lead js-lead">&lt;notes&gt; — единый центр работы, пишите Markdown,<br>диктуйте голосом, ставьте задачи</p></div>
-      </section>
+    <div class="rs-cta anim-in" style="--delay:180ms">
+      <a class="rs-cmd" href="/docs/?os=mac#install" data-href-mac="/docs/?os=mac#install" data-href-win="/docs/?os=win#install" data-label-mac="Скачать для macOS" data-label-win="Скачать для Windows">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        <span class="cmd-label">Скачать для macOS</span>
+      </a>
+      <a class="rs-btn primary" href="/docs/">
+        <span>Документация</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="rs-btn" href="https://github.com/EdinstvoAI/-notes-">
+        <span>GitHub</span>
+      </a>
     </div>
 
-    <section class="voice-feature" id="voice">
-      <div class="voice-rays" aria-hidden="true"></div>
-      <div class="feature__copy">
-        <h2>один хоткей —<br>готовая заметка</h2>
-        <p>whisper распознаёт прямо на компьютере, без интернета</p>
-      </div>
-    </section>
+    <p class="rs-meta anim-in" style="--delay:240ms">
+      <a href="/docs/?os=mac#install">macOS</a> ·
+      <a href="/docs/?os=win#install">Windows</a> ·
+      <a href="https://github.com/EdinstvoAI/-notes-/releases">v2.0.1</a> ·
+      <span>Открытый код, MIT. Работает с Claude, Codex и Cursor по MCP.</span>
+    </p>
+  </section>
 
-    <section class="search-feature" id="search">
-      <div class="search-intro scroll-scene">
-      <div class="search-screen scene-frame">
-        <div class="search-label">поиск</div>
-        <div class="search-ui">
-          <div class="search-field"><span>⌕</span><b class="js-search-query"></b><i></i></div>
-          <div class="search-status js-search-status">введите запрос</div>
-          <article class="search-result"><small>план релиза.md</small><h3>созвон про запуск приложения</h3><p>подготовить сборку и отправить список изменений команде</p></article>
-        </div>
-      </div>
-      </div>
-      <div class="search-copy">
-        <h2>найдёт, даже если забыли<br>слова</h2>
-        <p>один поиск по заметкам, задачам, событиям и словам в расшифровках. описываете своими словами, локальная модель понимает смысл (бета).</p>
-      </div>
-    </section>
+  <section class="rs-pillars anim-in" style="--delay:300ms">
+    <article class="pillar">
+      <span class="pillar-num">01</span>
+      <h2>Обычные файлы .md</h2>
+      <p>Заметки, доски, презентации и виджеты лежат в обычной папке <code>.md</code>. История правок и синхронизация — через Git и GitHub, без закрытой базы.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">02</span>
+      <h2>Диктовка и видео</h2>
+      <p>Один хоткей — и голос распознаётся прямо на компьютере без интернета. Расшифровка видео и аудио с таймкодами и спикерами.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">03</span>
+      <h2>Задачи и умный поиск</h2>
+      <p>Задачи прямо из текста заметок, синхронизация с Apple Calendar и локальный поиск по смыслу — находит нужное, даже если забыли слова.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">04</span>
+      <h2>Доски, слайды и PDF</h2>
+      <p>Бесконечные доски со схемами, презентации из Markdown, интерактивные HTML-виджеты, формулы, LaTeX и чистый экспорт в PDF.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">05</span>
+      <h2>Сейф для паролей</h2>
+      <p>Пароли, коды 2FA и секреты живут рядом с мыслями. Touch ID и Windows Hello вместо мастер-пароля, автоочистка буфера и замок при сне.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">06</span>
+      <h2>Встроенный MCP-сервер</h2>
+      <p>Твоя локальная память для <code>Claude</code>, <code>Codex</code> и <code>Cursor</code>. Закрытые папки скрыты, журнал показывает каждое обращение.</p>
+    </article>
+  </section>
 
-    <section class="vault-feature" id="security">
-      <div class="vault-intro scroll-scene">
-        <div class="scene-frame">
-          <edinstvo-glass class="vault-glass" frost="0.24" refraction="0.65" dispersion="0.22" thickness="18" depth="22" stroke-thickness="2" tint="#e54d33" transparency="0.42" reflection="0.65"><span class="sr-only">сейф</span></edinstvo-glass>
-          <svg class="vault-ring" viewBox="0 0 500 500" aria-hidden="true">
-            <path id="vault-orbit" d="M250 36a214 214 0 1 1 0 428a214 214 0 1 1 0-428Z" fill="none"/>
-            <text><textPath href="#vault-orbit">сейф</textPath></text>
-          </svg>
-        </div>
-      </div>
-      <div class="feature__copy"><h2>пароли живут рядом с мыслями</h2><p>пароли, коды 2fa и секреты прямо в приложении. без подписки, без мастер-пароля, без чужого облака.</p></div>
-      <div class="vault-cards">
-        <article><b>touch id и windows hello</b><p>палец или лицо вместо мастер-пароля, ключ придумывает сам компьютер</p></article>
-        <article><b>только здесь</b><p>сейф хранится на твоём компьютере</p></article>
-        <article><b>60 секунд</b><p>скопированный пароль сам стирается из буфера</p></article>
-        <article><b>сон = замок</b><p>компьютер уснул или экран заблокирован, сейф уже закрыт</p></article>
-      </div>
-    </section>
+  <section class="rs-open anim-in" style="--delay:360ms">
+    <h2>О проекте</h2>
+    <p>&lt;notes&gt; разрабатывается командой Edinstvo как открытый инструмент для спокойной работы с мыслями. Исходники и релизы доступны на <a href="https://github.com/EdinstvoAI/-notes-">GitHub</a>, а подробная инструкция по установке и возможностям — в <a href="/docs/">документации</a>.</p>
+  </section>
 
-    <section class="mcp-feature" id="mcp">
-      <div class="feature__copy"><h2>твоя память для <span><img src="assets/img/claude.png" alt="" width="32" height="32"> claude</span>, <span><img src="assets/img/codex.png" alt="" width="42" height="42"> codex</span> и <span><img src="assets/img/cursor.png" alt="" width="32" height="32"> cursor</span></h2><p>в &lt;notes&gt; встроен MCP-сервер. одна команда, и нейросеть читает заметки и задачи, ищет и сама создаёт</p></div>
-      <svg class="sr-only" aria-hidden="true"><symbol id="agent-pointer" viewBox="0 0 24 28"><path d="M2 2l19 15-9 1-4 8z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></symbol></svg>
-      <div class="mini-features">
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>Claude</i><b>без сети</b><span>сервер работает локально, без посредников</span></p>
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>Codex</i><b>ты решаешь, что видно</b><span>закрытые папки скрыты, режим «только чтение» убирает запись</span></p>
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>Cursor</i><b>всё в журнале</b><span>какой инструмент и файл открыт, без текста заметок</span></p>
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>Ты</i><b>готовые скиллы</b><span>промты и скиллы для работы с заметками уже внутри</span></p>
-      </div>
-    </section>
-
-    <section class="history-feature" id="history">
-      <div class="feature__copy"><h2>ни одна правка<br>не пропадёт</h2><p>правки сохраняются автоматически. любую версию можно восстановить из истории</p></div>
-      <div class="timeline"><i></i><b></b><b></b><b></b><b></b><b></b><span>пн 09:12<br>черновик</span><span>пн 18:40<br>план релиза</span><span>вт 11:05<br>правки после созвона</span><span>ср 14:20<br>новый раздел</span><span>сейчас<br>план приложения</span></div>
-    </section>
-
-    <section class="extras">
-      <p>и ещё</p>
-      <div><span>вкладки</span><span>PDF, Word и Pages внутри</span><span>apple calendar на mac</span><span>день, неделя, месяц</span><span>цветные папки</span><span>тёмная тема</span><span>⌘Z везде</span><span>автоматизация заметок</span><span>импорт из apple passwords</span><span>русский, english, srpski</span></div>
-    </section>
-
-    <section class="docs" id="faq"><div><h2>документация</h2><p>установка, заметки, доски, презентации, виджеты и MCP</p></div><edinstvo-glass class="glass-button" frost="0.16" refraction="0.48" thickness="12" depth="18" tint="#ffffff" transparency="0.12" foreground="#000"><a href="/docs/">Читать</a></edinstvo-glass></section>
-
-    <section class="bottom">
-      <div class="cta"><h2>&lt;notes&gt;</h2><p>ваши мысли, ваши файлы, ваш компьютер</p><div><edinstvo-glass class="glass-button" frost="0.14" refraction="0.5" tint="#ffffff" transparency="0.18" foreground="#000"><a href="/docs/?os=mac#install">скачать для macOS</a></edinstvo-glass><edinstvo-glass class="glass-button" frost="0.14" refraction="0.5" tint="#ffffff" transparency="0.18" foreground="#000"><a href="/docs/?os=win#install">скачать для Windows</a></edinstvo-glass></div><small>бесплатно　|　open source　|　macOS　|　Windows</small></div>
-      <footer class="footer">
-        <div class="footer__sheet"></div>
-        <a class="footer__logo" href="#">&lt;notes&gt;</a>
-        <div class="footer__col footer__col--map">
-          <h4>карта сайта</h4>
-          <a href="#notes">Заметки</a><a href="#voice">Диктовка</a><a href="#search">Поиск</a><a href="#security">Сейф</a><a href="#mcp">Интеграции</a><a href="#history">История</a>
-        </div>
-        <div class="footer__col footer__col--res">
-          <h4>ресурсы</h4>
-          <a href="/docs/">Документация</a><a href="/docs/#install">Установка</a><a href="https://github.com/EdinstvoAI/-notes-/releases">Релизы</a><a href="https://github.com/EdinstvoAI/-notes-">GitHub</a><a href="https://github.com/EdinstvoAI/-notes-/issues">Сообщить о проблеме</a>
-        </div>
-        <div class="footer__langs">
-          <a data-lang="ru" lang="ru" hreflang="ru" href="/">Русский</a><a data-lang="en" lang="en" hreflang="en" href="/en/">English</a><a data-lang="sr" lang="sr" hreflang="sr" href="/sr/">Српски</a>
-        </div>
-      </footer>
-    </section>
-  </main>
-
-  <script type="module" src="assets/glass/define.js"></script>
-  <script src="i18n.js"></script>
-  <script src="main.js"></script>
+  <footer class="rs-footer anim-in" style="--delay:400ms">
+    <nav aria-label="Навигация">
+      <a href="/docs/">Документация</a>
+      <a href="/docs/#install">Установка</a>
+      <a href="https://github.com/EdinstvoAI/-notes-/releases">Релизы</a>
+      <a href="https://github.com/EdinstvoAI/-notes-">GitHub</a>
+      <a href="https://github.com/EdinstvoAI/-notes-/issues">Сообщить о проблеме</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+    <p class="rs-legal">MIT / Edinstvo · v2.0.1</p>
+  </footer>
+</div>
 </body>
 </html>

@@ -1,186 +1,103 @@
+import { attachLiquidMetal } from "./assets/metal.js";
+
 const root = document.documentElement;
-const $ = selector => document.querySelector(selector);
-const $$ = selector => [...document.querySelectorAll(selector)];
-const mobile = () => root.clientWidth < 768;
-const base = () => mobile() ? 430 : 1920;
-const scale = () => root.clientWidth / base();
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches);
+root.dataset.mode = isDark() ? "dark" : "light";
 
-const langs = Object.keys(I18N);
-const legacy = new URLSearchParams(location.search).get('lang');
-if (langs.includes(legacy)) location.replace(new URL(legacy === 'ru' ? '/' : `/${legacy}/`, location.href));
-const lang = langs.includes(root.lang) ? root.lang : 'ru';
-const t = I18N[lang];
-document.title = t.title;
+function runCircularWipe(anchor, mutate, duration = 560) {
+  if (reducedMotion() || typeof document.startViewTransition !== "function") {
+    mutate();
+    return Promise.resolve();
+  }
+  const r = anchor?.getBoundingClientRect?.();
+  const x = r ? r.left + r.width / 2 : innerWidth / 2;
+  const y = r ? r.top + r.height / 2 : innerHeight / 2;
+  const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-const track = $('.ticker__track');
-function fillTicker() {
-  track.replaceChildren();
-  const item = document.createElement('span');
-  item.textContent = t.ticker;
-  track.append(item);
-  const copies = Math.max(4, Math.ceil(root.clientWidth / Math.max(1, item.offsetWidth)) * 2 + 2);
-  for (let i = 1; i < copies; i++) track.append(item.cloneNode(true));
-  track.style.animationDuration = `${copies * 5}s`;
+  const vt = document.startViewTransition(mutate);
+  vt.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
+      { duration, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  }).catch(() => {});
+  return vt.finished.catch(() => {});
 }
 
-$$('.js-path').forEach(p => { p.textContent = t.path; });
-$('.js-place').textContent = t.place;
-const lead = $('.js-lead');
-const leadWords = t.lead.split(/\s+/).map(text => {
-  const word = document.createElement('span');
-  word.textContent = text;
-  return word;
-});
-lead.replaceChildren(...leadWords.flatMap((word, index) => index ? [' ', word] : [word]));
-$$('.footer__langs a').forEach(a => {
-  const active = a.dataset.lang === lang;
-  a.classList.toggle('is-active', active);
-  if (active) a.setAttribute('aria-current', 'page');
+document.querySelector(".rs-theme")?.addEventListener("click", (event) => {
+  const next = isDark() ? "light" : "dark";
+  runCircularWipe(event.currentTarget, () => {
+    root.dataset.theme = next;
+    root.dataset.mode = next;
+    try { localStorage.setItem("theme", next); } catch {}
+  });
 });
 
-const wordBox = $('.hero__word');
-let word = $('.js-word');
-let wordIndex = 0;
-const words = t.words;
-setInterval(() => {
-  if (reduced || document.hidden) return;
-  const old = word;
-  old.classList.add('is-out');
-  word = document.createElement('span');
-  word.className = 'js-word is-in';
-  word.textContent = words[++wordIndex % words.length];
-  wordBox.append(word);
-  word.offsetHeight;
-  word.classList.remove('is-in');
-  setTimeout(() => old.remove(), 900);
-}, 2400);
-
-const hero = $('.hero');
-const svg = $('.hero__path');
-const loop = $('#loop');
-const paths = $$('.js-path');
-let pathLength = 1;
-let pathOffset = 0;
-function measure() {
-  const r = scale();
-  root.style.fontSize = `${r}px`;
-  const w = hero.clientWidth / r;
-  const h = hero.clientHeight / r;
-  const navLinks = $('.nav__links');
-  const mobilePathTop = (navLinks.offsetTop + navLinks.offsetHeight + 18) / r;
-  const [x, y, x2, y2, radius] = mobile() ? [14, mobilePathTop, w - 14, h - 24, 34] : [50, 175, 1870, 306, 62];
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  loop.setAttribute('d', `M${x + radius} ${y}H${x2 - radius}A${radius} ${radius} 0 0 1 ${x2} ${y + radius}V${y2 - radius}A${radius} ${radius} 0 0 1 ${x2 - radius} ${y2}H${x + radius}A${radius} ${radius} 0 0 1 ${x} ${y2 - radius}V${y + radius}A${radius} ${radius} 0 0 1 ${x + radius} ${y}Z`);
-  const length = loop.getTotalLength();
-  if (pathLength === 1 || reduced) {
-    pathOffset = Math.max(0, (w - paths[0].getComputedTextLength()) / 2 - x - radius);
-    paths[0].setAttribute('startOffset', pathOffset);
-    paths[1].setAttribute('startOffset', pathOffset - length);
-  } else {
-    pathOffset = pathOffset / pathLength * length;
-  }
-  pathLength = length;
-  fillTicker();
-  queueScroll();
+function detectPlatform() {
+  const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "").toLowerCase();
+  return ua.includes("win") ? "win" : "mac";
 }
 
-let visibleHero = true;
-new IntersectionObserver(([entry]) => { visibleHero = entry.isIntersecting; }).observe(hero);
-let last = performance.now();
-function animate(now) {
-  const dt = Math.min(.05, (now - last) / 1000);
-  last = now;
-  if (visibleHero && !reduced) {
-    pathOffset = (pathOffset + (mobile() ? 36 : 58) * dt) % pathLength;
-    paths[0].setAttribute('startOffset', pathOffset);
-    paths[1].setAttribute('startOffset', pathOffset - pathLength);
-  }
-  requestAnimationFrame(animate);
+function hydrateDownloadButton() {
+  const btn = document.querySelector(".rs-cmd");
+  if (!btn) return;
+  const os = detectPlatform();
+  const href = os === "win" ? btn.dataset.hrefWin : btn.dataset.hrefMac;
+  const label = os === "win" ? btn.dataset.labelWin : btn.dataset.labelMac;
+  if (href) btn.setAttribute("href", href);
+  const textEl = btn.querySelector(".cmd-label");
+  if (textEl && label) textEl.textContent = label;
+  attachLiquidMetal(btn);
 }
 
-const mcp = $('.mcp-feature');
-const voice = $('.voice-feature');
-const reveal = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('is-visible');
-    reveal.unobserve(entry.target);
-  });
-}, { threshold: .25 });
-[voice, $('.mini-features')].forEach(el => reveal.observe(el));
-if (!reduced) $('.mini-features').classList.add('will-reveal');
+hydrateDownloadButton();
 
-const search = $('.search-feature');
-const query = $('.js-search-query');
-const status = $('.js-search-status');
-const result = $('.search-result');
-const searchIntro = $('.search-intro');
-const sheet = $('.sheet');
-const vaultIntro = $('.vault-intro');
-const nav = $('.nav');
-const navSections = [
-  [$('.hero'), 'hero'], [sheet, 'light'], [voice, 'dark'],
-  [searchIntro, 'light'], [$('.search-copy'), 'orange'],
-  [$('.vault-feature'), 'orange'], [mcp, 'dark'],
-  [$('.history-feature'), 'light'], [$('.extras'), 'dark'],
-  [$('.docs'), 'dark'], [$('.bottom'), 'dark'], [$('.footer'), 'light'],
-];
-const clamp = value => Math.min(1, Math.max(0, value));
-const progress = element => {
-  const rect = element.getBoundingClientRect();
-  const frameHeight = element.firstElementChild.offsetHeight;
-  return clamp(-rect.top / Math.max(1, rect.height - frameHeight));
-};
-
-let scrollFrame = 0;
-function onScroll() {
-  scrollFrame = 0;
-  root.classList.toggle('is-stuck', scrollY >= (mobile() ? 40 : 61) * scale() - 1);
-  const whiteProgress = progress(sheet);
-  const searchProgress = reduced ? 1 : progress(searchIntro);
-  const vaultProgress = progress(vaultIntro);
-  if (!reduced) {
-    const radius = (mobile() ? 34 : 50) * scale();
-    for (const scene of [sheet, searchIntro]) {
-      const bounds = scene.getBoundingClientRect();
-      const exit = scene.firstElementChild.getBoundingClientRect().height - bounds.bottom;
-      scene.style.setProperty('--top-radius', `${radius * clamp(1 + bounds.top / radius)}px`);
-      scene.style.setProperty('--bottom-radius', `${radius * clamp(exit / radius)}px`);
-    }
+// Smooth in-place language switch (RU / EN / SR) with circular wipe
+let langInFlight = false;
+document.addEventListener("click", async (event) => {
+  const link = event.target.closest?.(".rs-lang");
+  if (!link || link.getAttribute("aria-current") === "page") return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  if (langInFlight) return;
+  if (reducedMotion()) { location.href = link.href; return; }
+  langInFlight = true;
+  try {
+    const res = await fetch(link.href, { headers: { Accept: "text/html" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    await runCircularWipe(link, () => {
+      document.documentElement.lang = doc.documentElement.lang;
+      document.title = doc.title;
+      history.pushState(history.state, "", link.href);
+      for (const sel of [".rs-hero", ".rs-pillars", ".rs-open", ".rs-footer"]) {
+        const cur = document.querySelector(sel);
+        const nxt = doc.querySelector(sel);
+        if (cur && nxt) {
+          const clone = document.importNode(nxt, true);
+          for (const el of [clone, ...clone.querySelectorAll(".anim-in")]) el.classList?.remove("anim-in");
+          cur.replaceWith(clone);
+        }
+      }
+      const curLangs = document.querySelector(".rs-top-tools");
+      const nxtLangs = doc.querySelector(".rs-top-tools");
+      if (curLangs && nxtLangs) {
+        const curLinks = curLangs.querySelectorAll(".rs-lang");
+        const nxtLinks = nxtLangs.querySelectorAll(".rs-lang");
+        curLinks.forEach((a, i) => {
+          const target = nxtLinks[i];
+          if (!target) return;
+          if (target.getAttribute("aria-current") === "page") a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+      }
+      hydrateDownloadButton();
+    }, 600);
+  } catch {
+    location.href = link.href;
+  } finally {
+    langInFlight = false;
   }
-  sheet.style.setProperty('--lead-in', reduced ? 1 : clamp((whiteProgress - .04) / .16));
-  const inkProgress = reduced ? 1 : clamp((whiteProgress - .22) / .68);
-  leadWords.forEach((word, index) => {
-    word.classList.toggle('is-read', inkProgress * leadWords.length >= index + 1);
-  });
-  vaultIntro.style.setProperty('--vault-in', reduced ? 1 : clamp((vaultProgress - .12) / .26));
-  vaultIntro.style.setProperty('--vanish', reduced ? 0 : clamp((vaultProgress - .58) / .35));
-  vaultIntro.classList.toggle('is-orbiting', vaultIntro.getBoundingClientRect().bottom > 0 &&
-    vaultIntro.getBoundingClientRect().top < innerHeight && vaultProgress < .93);
-
-  const { text, idle, running, found } = t.search;
-  const length = Math.floor(clamp((searchProgress - .28) / .35) * text.length);
-  search.classList.toggle('is-active', searchProgress >= .25);
-  query.textContent = text.slice(0, length);
-  status.textContent = searchProgress >= .78 ? found : length === text.length ? running : idle;
-  result.classList.toggle('is-found', searchProgress >= .78);
-
-  const navLinks = nav.querySelector('.nav__links').getBoundingClientRect();
-  const navLine = navLinks.top + navLinks.height / 2;
-  let tone = 'hero';
-  for (const [section, color] of navSections) {
-    if (section.getBoundingClientRect().top <= navLine) tone = color;
-  }
-  nav.dataset.tone = tone;
-}
-
-function queueScroll() {
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(onScroll);
-}
-
-addEventListener('scroll', queueScroll, { passive: true });
-addEventListener('resize', measure);
-document.fonts.ready.then(measure);
-measure();
-requestAnimationFrame(animate);
+});

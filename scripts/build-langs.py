@@ -75,10 +75,17 @@ for code, t in LANGS.items():
                   f'<meta property="og:locale" content="{t["locale"]}">\n  '
                   f'<meta property="og:locale:alternate" content="{others[0]}">\n  '
                   f'<meta property="og:locale:alternate" content="{others[1]}">', html, count=1)
-    head, body = html.split('<body>', 1)
-    html = head + '<body>' + translate_body(body, code)
+    head, body = html.split('<body class="rs-body">', 1)
+    body = translate_body(body, code)
+    # Translate data-label-mac / data-label-win attributes
+    for ru_lbl in ('Скачать для macOS', 'Скачать для Windows'):
+        body = body.replace(f'="{ru_lbl}"', f'="{esc(TRANSLATIONS[ru_lbl][code])}"')
+    # Update active language pill aria-current="page"
+    body = body.replace('href="/" aria-current="page"', 'href="/"')
+    body = body.replace(f'href="/{code}/"', f'href="/{code}/" aria-current="page"')
+    html = head + '<body class="rs-body">' + body
     # assets live one level up
-    html = re.sub(r'(src|href)="(assets/|styles\.css|i18n\.js|main\.js)', r'\1="../\2', html)
+    html = re.sub(r'(src|href)="(assets/|styles\.css|main\.js)', r'\1="../\2', html)
     out = ROOT / code / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding='utf-8')

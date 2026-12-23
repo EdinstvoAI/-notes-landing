@@ -10,7 +10,8 @@
   <link rel="alternate" hreflang="en" href="https://notes.makark.ru/en/">
   <link rel="alternate" hreflang="sr" href="https://notes.makark.ru/sr/">
   <link rel="alternate" hreflang="x-default" href="https://notes.makark.ru/">
-  <meta name="theme-color" content="#e54d33">
+  <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="google-site-verification" content="zvwFkJlDZwr8OYDx5CRDWOUhfa1DH-pNKbm4_YgaDCc">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -36,158 +37,113 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "<notes>",
+    "softwareVersion": "2.0.1",
     "url": "https://notes.makark.ru/",
     "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "macOS",
+    "operatingSystem": "macOS, Windows",
     "inLanguage": ["ru", "en", "sr"],
-    "description": "Приложение для заметок, которое не мешает думать: markdown-файлы в вашей папке, задачи в календаре, семантический поиск, локальная диктовка, шаблоны, история изменений через github.",
-    "featureList": [
-      "Markdown-файлы в вашей папке",
-      "Задачи в Apple Calendar",
-      "Семантический поиск",
-      "Локальная диктовка с таймкодами и спикерами",
-      "Шаблоны заметок",
-      "История изменений и GitHub"
-    ]
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/EdinstvoAI/-notes-",
+    "description": "Открытое приложение заметок для macOS и Windows: обычные файлы .md в вашей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
-  <link rel="preload" href="../assets/fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/MartianGrotesk-xWdUlt.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/img/hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="module" src="../main.js"></script>
 </head>
-<body>
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span>✦passwords ✦ 2FA codes ✦ dictation ✦ semantic search ✦ transcripts ✦ tasks ✦ edit history ✦</span>
-      <span>✦passwords ✦ 2FA codes ✦ dictation ✦ semantic search ✦ transcripts ✦ tasks ✦ edit history ✦</span>
+<body class="rs-body">
+<div class="rs-wrap">
+  <header class="rs-header anim-in" style="--delay:0ms">
+    <a class="app-icon" href="/" aria-label="<notes>">
+      <img src="../assets/icons/icon-192.png" alt="<notes>" width="64" height="64">
+    </a>
+    <div class="rs-top-tools">
+      <button class="rs-theme" type="button" aria-label="Сменить тему">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="rs-lang" href="/">RU</a>
+      <a class="rs-lang" href="/en/" aria-current="page">EN</a>
+      <a class="rs-lang" href="/sr/">SR</a>
     </div>
-  </div>
+  </header>
 
-  <main class="page">
-    <header class="nav">
-      <span class="nav__art" aria-hidden="true"></span>
-      <a class="nav__logo" href="#">&lt;notes&gt;</a>
-      <nav class="nav__links">
-        <a href="#notes">Notes</a>
-        <a href="#voice">Dictation</a>
-        <a href="#search">Search</a>
-        <a href="#security">Vault</a>
-        <a href="#mcp">Integrations</a>
-        <a href="#history">History</a>
-        <a href="#faq">Docs</a>
-      </nav>
-    </header>
+  <section class="rs-hero">
+    <h1 class="anim-in" style="--delay:60ms">Notes in plain files, everything else nearby — <span class="rs-brand-inline">&lt;notes&gt;</span></h1>
+    <p class="rs-lead anim-in" style="--delay:120ms">Markdown in your folder, local voice dictation, calendar tasks, boards, slides, password safe and MCP — <strong>no cloud lock-in</strong> and <strong>no subscriptions</strong>.</p>
 
-    <div class="top">
-      <section class="hero">
-        <svg class="hero__path" viewBox="0 0 1920 712" aria-hidden="true">
-          <path id="loop" d="M117 176 H1803 A62 62 0 0 1 1865 238 V244 A62 62 0 0 1 1803 306 H117 A62 62 0 0 1 55 244 V238 A62 62 0 0 1 117 176 Z" fill="none"/>
-          <text><textPath href="#loop" class="js-path">everything on your mind in one place</textPath></text>
-          <text><textPath href="#loop" class="js-path">everything on your mind in one place</textPath></text>
-        </svg>
-        <h1 class="hero__title">
-          <span class="js-place">a place for</span>
-          <span class="hero__word"><span class="js-word">thoughts</span></span>
-        </h1>
-        <a class="hero__download" href="https://github.com/EdinstvoAI/-notes-/releases">Download</a>
-        <span class="hero__os">macOS 27+</span>
-      </section>
-
-      <section class="sheet scroll-scene" id="notes">
-        <div class="scene-frame"><p class="lead js-lead">&lt;notes&gt; — one place to work. Write in Markdown,<br>dictate notes and set tasks</p></div>
-      </section>
+    <div class="rs-cta anim-in" style="--delay:180ms">
+      <a class="rs-cmd" href="/docs/?os=mac#install" data-href-mac="/docs/?os=mac#install" data-href-win="/docs/?os=win#install" data-label-mac="Download for macOS" data-label-win="Download for Windows">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        <span class="cmd-label">Download for macOS</span>
+      </a>
+      <a class="rs-btn primary" href="/docs/">
+        <span>Documentation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="rs-btn" href="https://github.com/EdinstvoAI/-notes-">
+        <span>GitHub</span>
+      </a>
     </div>
 
-    <section class="voice-feature" id="voice">
-      <div class="voice-rays" aria-hidden="true"></div>
-      <div class="feature__copy">
-        <h2>one shortcut,<br>and your note is ready</h2>
-        <p>Whisper transcribes on your computer, even offline</p>
-      </div>
-    </section>
+    <p class="rs-meta anim-in" style="--delay:240ms">
+      <a href="/docs/?os=mac#install">macOS</a> ·
+      <a href="/docs/?os=win#install">Windows</a> ·
+      <a href="https://github.com/EdinstvoAI/-notes-/releases">v2.0.1</a> ·
+      <span>Open source, MIT. Works with Claude, Codex and Cursor via MCP.</span>
+    </p>
+  </section>
 
-    <section class="search-feature" id="search">
-      <div class="search-intro scroll-scene">
-      <div class="search-screen scene-frame">
-        <div class="search-label">search</div>
-        <div class="search-ui">
-          <div class="search-field"><span>⌕</span><b class="js-search-query"></b><i></i></div>
-          <div class="search-status js-search-status">enter a query</div>
-          <article class="search-result"><small>release plan.md</small><h3>call about the app launch</h3><p>prepare a build and send the changelog to the team</p></article>
-        </div>
-      </div>
-      </div>
-      <div class="search-copy">
-        <h2>find it even if you forget<br>the exact words</h2>
-        <p>Search notes, tasks, events and transcripts together. A local model understands what you mean when you search in your own words (beta).</p>
-      </div>
-    </section>
+  <section class="rs-pillars anim-in" style="--delay:300ms">
+    <article class="pillar">
+      <span class="pillar-num">01</span>
+      <h2>Plain .md files</h2>
+      <p>Notes, boards, slides and widgets live in a regular folder as <code>.md</code>files. Revision history and sync run on Git and GitHub, with no proprietary database.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">02</span>
+      <h2>Dictation and video</h2>
+      <p>One hotkey transcribes your voice locally on-device with no internet. Video and audio transcription with timestamps and speakers.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">03</span>
+      <h2>Tasks and smart search</h2>
+      <p>Tasks right inside your notes, Apple Calendar sync, and local semantic search that finds what you meant even if you forgot the exact words.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">04</span>
+      <h2>Boards, slides and PDF</h2>
+      <p>Infinite boards with diagrams, Markdown presentations, interactive HTML widgets, formulas, LaTeX, and clean PDF export.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">05</span>
+      <h2>Password safe</h2>
+      <p>Passwords, 2FA codes and secrets live next to your thoughts. Touch ID and Windows Hello instead of a master password, clipboard auto-clear, and lock on sleep.</p>
+    </article>
+    <article class="pillar">
+      <span class="pillar-num">06</span>
+      <h2>Built-in MCP server</h2>
+      <p>Your local memory for <code>Claude</code>, <code>Codex</code> and <code>Cursor</code>. Private folders stay hidden, and the activity log shows every access.</p>
+    </article>
+  </section>
 
-    <section class="vault-feature" id="security">
-      <div class="vault-intro scroll-scene">
-        <div class="scene-frame">
-          <edinstvo-glass class="vault-glass" frost="0.24" refraction="0.65" dispersion="0.22" thickness="18" depth="22" stroke-thickness="2" tint="#e54d33" transparency="0.42" reflection="0.65"><span class="sr-only">vault</span></edinstvo-glass>
-          <svg class="vault-ring" viewBox="0 0 500 500" aria-hidden="true">
-            <path id="vault-orbit" d="M250 36a214 214 0 1 1 0 428a214 214 0 1 1 0-428Z" fill="none"/>
-            <text><textPath href="#vault-orbit">vault</textPath></text>
-          </svg>
-        </div>
-      </div>
-      <div class="feature__copy"><h2>keep passwords beside your notes</h2><p>Passwords, 2FA codes and secrets in the app. No subscription, master password or third-party cloud.</p></div>
-      <div class="vault-cards">
-        <article><b>Touch ID and Windows Hello</b><p>Use your fingerprint or face. Your computer generates the key.</p></article>
-        <article><b>stays local</b><p>The vault stays on your computer.</p></article>
-        <article><b>60 seconds</b><p>Copied passwords are cleared from the clipboard automatically.</p></article>
-        <article><b>locks on sleep</b><p>The vault locks when your computer sleeps or your screen locks.</p></article>
-      </div>
-    </section>
+  <section class="rs-open anim-in" style="--delay:360ms">
+    <h2>About</h2>
+    <p>&lt;notes&gt; is built by Edinstvo as an open-source workspace for calm thinking. Source code and releases are available on <a href="https://github.com/EdinstvoAI/-notes-">GitHub</a>, and the full installation guide and feature reference live in the <a href="/docs/">documentation</a>.</p>
+  </section>
 
-    <section class="mcp-feature" id="mcp">
-      <div class="feature__copy"><h2>your memory for <span><img src="../assets/img/claude.png" alt="" width="32" height="32"> claude</span>, <span><img src="../assets/img/codex.png" alt="" width="42" height="42"> codex</span> and <span><img src="../assets/img/cursor.png" alt="" width="32" height="32"> cursor</span></h2><p>&lt;notes&gt; has a built-in MCP server. With one command, your assistant can read, search and create notes and tasks.</p></div>
-      <svg class="sr-only" aria-hidden="true"><symbol id="agent-pointer" viewBox="0 0 24 28"><path d="M2 2l19 15-9 1-4 8z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></symbol></svg>
-      <div class="mini-features">
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>Claude</i><b>works offline</b><span>The server runs locally, without intermediaries.</span></p>
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>Codex</i><b>you control access</b><span>Private folders stay hidden. Read-only mode prevents edits.</span></p>
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>Cursor</i><b>activity log</b><span>See which tool and file were opened. Note contents stay private.</span></p>
-        <p><i class="agent-pointer" aria-hidden="true"><svg><use href="#agent-pointer"/></svg>You</i><b>built-in skills</b><span>Prompts and skills for working with notes are included.</span></p>
-      </div>
-    </section>
-
-    <section class="history-feature" id="history">
-      <div class="feature__copy"><h2>no edit<br>gets lost</h2><p>Edits are saved automatically. Restore any version from history.</p></div>
-      <div class="timeline"><i></i><b></b><b></b><b></b><b></b><b></b><span>Mon 09:12<br>draft</span><span>Mon 18:40<br>release plan</span><span>Tue 11:05<br>edits after the call</span><span>Wed 14:20<br>new section</span><span>now<br>app plan</span></div>
-    </section>
-
-    <section class="extras">
-      <p>and more</p>
-      <div><span>tabs</span><span>PDF, Word and Pages previews</span><span>Apple Calendar on Mac</span><span>day, week and month views</span><span>colored folders</span><span>dark mode</span><span>⌘Z everywhere</span><span>note automation</span><span>import from Apple Passwords</span><span>Russian, English, Serbian</span></div>
-    </section>
-
-    <section class="docs" id="faq"><div><h2>documentation</h2><p>getting started, vault, MCP, templates</p></div><edinstvo-glass class="glass-button" frost="0.16" refraction="0.48" thickness="12" depth="18" tint="#ffffff" transparency="0.12" foreground="#000"><a href="https://github.com/EdinstvoAI/-notes-/tree/HEAD/docs">Read the docs</a></edinstvo-glass></section>
-
-    <section class="bottom">
-      <div class="cta"><h2>&lt;notes&gt;</h2><p>your thoughts, your files, your computer</p><div><edinstvo-glass class="glass-button" frost="0.14" refraction="0.5" tint="#ffffff" transparency="0.18" foreground="#000"><a href="https://github.com/EdinstvoAI/-notes-/releases/download/multi-v1.1.3-beta/notes_1.1.3-beta_aarch64.dmg">download for macOS</a></edinstvo-glass><edinstvo-glass class="glass-button" frost="0.14" refraction="0.5" tint="#ffffff" transparency="0.18" foreground="#000"><a href="https://github.com/EdinstvoAI/-notes-/releases/download/multi-v1.1.3-beta/notes_1.1.3-beta_x64-setup.exe">download for Windows</a></edinstvo-glass></div><small>free　|　open source　|　macOS 27+　|　Windows</small></div>
-      <footer class="footer">
-        <div class="footer__sheet"></div>
-        <a class="footer__logo" href="#">&lt;notes&gt;</a>
-        <div class="footer__col footer__col--map">
-          <h4>on this page</h4>
-          <a href="#notes">Notes</a><a href="#voice">Dictation</a><a href="#search">Search</a><a href="#security">Vault</a><a href="#mcp">Integrations</a><a href="#history">History</a>
-        </div>
-        <div class="footer__col footer__col--res">
-          <h4>resources</h4>
-          <a href="#faq">Docs</a><a href="https://github.com/EdinstvoAI/-notes-/blob/HEAD/docs/SETUP.md">Getting started</a><a href="https://github.com/EdinstvoAI/-notes-/releases">Releases</a><a href="https://github.com/EdinstvoAI/-notes-">GitHub</a><a href="https://github.com/EdinstvoAI/-notes-/issues">Report an issue</a>
-        </div>
-        <div class="footer__langs">
-          <a data-lang="ru" lang="ru" hreflang="ru" href="/">Русский</a><a data-lang="en" lang="en" hreflang="en" href="/en/">English</a><a data-lang="sr" lang="sr" hreflang="sr" href="/sr/">Српски</a>
-        </div>
-      </footer>
-    </section>
-  </main>
-
-  <script type="module" src="../assets/glass/define.js"></script>
-  <script src="../i18n.js"></script>
-  <script src="../main.js"></script>
+  <footer class="rs-footer anim-in" style="--delay:400ms">
+    <nav aria-label="Навигация">
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#install">Installation</a>
+      <a href="https://github.com/EdinstvoAI/-notes-/releases">Releases</a>
+      <a href="https://github.com/EdinstvoAI/-notes-">GitHub</a>
+      <a href="https://github.com/EdinstvoAI/-notes-/issues">Report an issue</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+    <p class="rs-legal">MIT / Edinstvo · v2.0.1</p>
+  </footer>
+</div>
 </body>
 </html>

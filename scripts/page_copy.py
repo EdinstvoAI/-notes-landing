@@ -1,93 +1,124 @@
-"""Visible landing-page copy in Russian, English and Serbian (Cyrillic)."""
-
-COPY = """
-✦пароли ✦ коды 2fa ✦ надиктовка ✦ поиск по смыслу ✦ расшифровка ✦ задачи ✦ история правок ✦|✦passwords ✦ 2FA codes ✦ dictation ✦ semantic search ✦ transcripts ✦ tasks ✦ edit history ✦|✦лозинке ✦ 2FA кодови ✦ диктирање ✦ претрага по смислу ✦ транскрипти ✦ задаци ✦ историја измена ✦
-Заметки|Notes|Белешке
-Диктовка|Dictation|Диктирање
-Поиск|Search|Претрага
-Сейф|Vault|Сеф
-Интеграции|Integrations|Интеграције
-История|History|Историја
-Документация|Docs|Документација
-все что в голове - в одном месте|everything on your mind in one place|све што ти је на уму, на једном месту
-место для|a place for|место за
-мыслей|thoughts|мисли
-Скачать|Download|Преузми
-<notes> — единый центр работы, пишите Markdown,|<notes> — one place to work. Write in Markdown,|<notes> — једно место за рад. Пиши у Markdown-у,
-диктуйте голосом, ставьте задачи|dictate notes and set tasks|диктирај белешке и додај задатке
-один хоткей —|one shortcut,|једна пречица —
-готовая заметка|and your note is ready|и белешка је спремна
-whisper распознаёт прямо на компьютере, без интернета|Whisper transcribes on your computer, even offline|Whisper претвара говор у текст на рачунару, без интернета
-поиск|search|претрага
-введите запрос|enter a query|унеси упит
-план релиза.md|release plan.md|план издања.md
-созвон про запуск приложения|call about the app launch|позив о покретању апликације
-подготовить сборку и отправить список изменений команде|prepare a build and send the changelog to the team|припреми верзију и пошаљи тиму списак измена
-найдёт, даже если забыли|find it even if you forget|пронађи и кад заборавиш
-слова|the exact words|тачне речи
-один поиск по заметкам, задачам, событиям и словам в расшифровках. описываете своими словами, локальная модель понимает смысл (бета).|Search notes, tasks, events and transcripts together. A local model understands what you mean when you search in your own words (beta).|Претражуј белешке, задатке, догађаје и транскрипте заједно. Локални модел разуме упит написан твојим речима (бета).
-сейф|vault|сеф
-пароли живут рядом с мыслями|keep passwords beside your notes|чувај лозинке уз белешке
-пароли, коды 2fa и секреты прямо в приложении. без подписки, без мастер-пароля, без чужого облака.|Passwords, 2FA codes and secrets in the app. No subscription, master password or third-party cloud.|Лозинке, 2FA кодови и тајни подаци у апликацији. Без претплате, главне лозинке и туђег облака.
-touch id и windows hello|Touch ID and Windows Hello|Touch ID и Windows Hello
-палец или лицо вместо мастер-пароля, ключ придумывает сам компьютер|Use your fingerprint or face. Your computer generates the key.|Користи отисак прста или препознавање лица. Рачунар генерише кључ.
-только здесь|stays local|остаје на рачунару
-сейф хранится на твоём компьютере|The vault stays on your computer.|Сеф се чува на твом рачунару.
-60 секунд|60 seconds|60 секунди
-скопированный пароль сам стирается из буфера|Copied passwords are cleared from the clipboard automatically.|Копирана лозинка се аутоматски брише из међуспремника.
-сон = замок|locks on sleep|закључава се при успављивању
-компьютер уснул или экран заблокирован, сейф уже закрыт|The vault locks when your computer sleeps or your screen locks.|Сеф се закључава када рачунар заспи или се екран закључа.
-твоя память для|your memory for|твоја меморија за
-и|and|и
-в <notes> встроен MCP-сервер. одна команда, и нейросеть читает заметки и задачи, ищет и сама создаёт|<notes> has a built-in MCP server. With one command, your assistant can read, search and create notes and tasks.|<notes> има уграђени MCP сервер. Једном командом асистент може да чита, претражује и прави белешке и задатке.
-без сети|works offline|ради ван мреже
-сервер работает локально, без посредников|The server runs locally, without intermediaries.|Сервер ради локално, без посредника.
-ты решаешь, что видно|you control access|ти одређујеш приступ
-закрытые папки скрыты, режим «только чтение» убирает запись|Private folders stay hidden. Read-only mode prevents edits.|Затворене фасцикле су скривене, а режим „само читање“ спречава измене.
-всё в журнале|activity log|дневник активности
-какой инструмент и файл открыт, без текста заметок|See which tool and file were opened. Note contents stay private.|Види који алат и датотека су отворени. Садржај бележака остаје приватан.
-Ты|You|Ти
-готовые скиллы|built-in skills|уграђене вештине
-промты и скиллы для работы с заметками уже внутри|Prompts and skills for working with notes are included.|Укључени су упити и вештине за рад са белешкама.
-ни одна правка|no edit|ниједна измена
-не пропадёт|gets lost|неће нестати
-правки сохраняются автоматически. любую версию можно восстановить из истории|Edits are saved automatically. Restore any version from history.|Измене се чувају аутоматски. Врати било коју верзију из историје.
-пн 09:12|Mon 09:12|пон 09:12
-черновик|draft|нацрт
-пн 18:40|Mon 18:40|пон 18:40
-план релиза|release plan|план издања
-вт 11:05|Tue 11:05|уто 11:05
-правки после созвона|edits after the call|измене после позива
-ср 14:20|Wed 14:20|сре 14:20
-новый раздел|new section|нови одељак
-сейчас|now|сада
-план приложения|app plan|план апликације
-и ещё|and more|и још
-вкладки|tabs|картице
-PDF, Word и Pages внутри|PDF, Word and Pages previews|преглед PDF, Word и Pages датотека
-apple calendar на mac|Apple Calendar on Mac|Apple Calendar на Mac-у
-день, неделя, месяц|day, week and month views|приказ дана, недеље и месеца
-цветные папки|colored folders|фасцикле у боји
-тёмная тема|dark mode|тамни режим
-⌘Z везде|⌘Z everywhere|⌘Z свуда
-автоматизация заметок|note automation|аутоматизација бележака
-импорт из apple passwords|import from Apple Passwords|увоз из Apple Passwords
-русский, english, srpski|Russian, English, Serbian|руски, енглески, српски
-документация|documentation|документација
-первая настройка, сейф, MCP, шаблоны|getting started, vault, MCP, templates|прво подешавање, сеф, MCP, шаблони
-Читать|Read the docs|Прочитај документацију
-ваши мысли, ваши файлы, ваш компьютер|your thoughts, your files, your computer|твоје мисли, твоје датотеке, твој рачунар
-скачать для macOS|download for macOS|преузми за macOS
-скачать для Windows|download for Windows|преузми за Windows
-бесплатно　｜　open source　｜　macOS 27+　｜　Windows|free　｜　open source　｜　macOS 27+　｜　Windows|бесплатно　｜　отворени код　｜　macOS 27+　｜　Windows
-карта сайта|on this page|на овој страници
-ресурсы|resources|ресурси
-Первая настройка|Getting started|Прво подешавање
-Релизы|Releases|Издања
-Сообщить о проблеме|Report an issue|Пријави проблем
-"""
+"""RU -> EN / SR translations for index.html (used by scripts/build-langs.py)."""
 
 TRANSLATIONS = {
-    ru.replace('｜', '|'): {'en': en.replace('｜', '|'), 'sr': sr.replace('｜', '|')}
-    for ru, en, sr in (line.split('|') for line in COPY.strip().splitlines())
+    "Заметки в обычных файлах, всё остальное рядом —": {
+        "en": "Notes in plain files, everything else nearby —",
+        "sr": "Beleške u običnim fajlovima, sve ostalo pored —",
+    },
+    "Markdown в твоей папке, локальная надиктовка, задачи в календаре, доски, презентации, сейф и MCP —": {
+        "en": "Markdown in your folder, local voice dictation, calendar tasks, boards, slides, password safe and MCP —",
+        "sr": "Markdown u tvojoj fascikli, lokalno diktiranje, zadaci u kalendaru, table, prezentacije, sef i MCP —",
+    },
+    "без своего облака": {
+        "en": "no cloud lock-in",
+        "sr": "bez sopstvenog oblaka",
+    },
+    "и": {
+        "en": "and",
+        "sr": "i",
+    },
+    "подписок": {
+        "en": "no subscriptions",
+        "sr": "bez pretplata",
+    },
+    "Скачать для macOS": {
+        "en": "Download for macOS",
+        "sr": "Preuzmi za macOS",
+    },
+    "Скачать для Windows": {
+        "en": "Download for Windows",
+        "sr": "Preuzmi za Windows",
+    },
+    "Документация": {
+        "en": "Documentation",
+        "sr": "Dokumentacija",
+    },
+    "Открытый код, MIT. Работает с Claude, Codex и Cursor по MCP.": {
+        "en": "Open source, MIT. Works with Claude, Codex and Cursor via MCP.",
+        "sr": "Otvoreni kod, MIT. Radi sa Claude, Codex i Cursor putem MCP-a.",
+    },
+    "Обычные файлы .md": {
+        "en": "Plain .md files",
+        "sr": "Obični .md fajlovi",
+    },
+    "Заметки, доски, презентации и виджеты лежат в обычной папке": {
+        "en": "Notes, boards, slides and widgets live in a regular folder as",
+        "sr": "Beleške, table, prezentacije i vidžeti stoje u običnoj fascikli kao",
+    },
+    ". История правок и синхронизация — через Git и GitHub, без закрытой базы.": {
+        "en": "files. Revision history and sync run on Git and GitHub, with no proprietary database.",
+        "sr": "fajlovi. Istorija izmena i sinhronizacija idu preko Git-a i GitHub-a, bez zatvorene baze.",
+    },
+    "Диктовка и видео": {
+        "en": "Dictation and video",
+        "sr": "Diktiranje i video",
+    },
+    "Один хоткей — и голос распознаётся прямо на компьютере без интернета. Расшифровка видео и аудио с таймкодами и спикерами.": {
+        "en": "One hotkey transcribes your voice locally on-device with no internet. Video and audio transcription with timestamps and speakers.",
+        "sr": "Jedna prečica prepoznaje glas lokalno na računaru bez interneta. Transkripcija videa i audija sa vremenskim oznakama i govornicima.",
+    },
+    "Задачи и умный поиск": {
+        "en": "Tasks and smart search",
+        "sr": "Zadaci i pametna pretraga",
+    },
+    "Задачи прямо из текста заметок, синхронизация с Apple Calendar и локальный поиск по смыслу — находит нужное, даже если забыли слова.": {
+        "en": "Tasks right inside your notes, Apple Calendar sync, and local semantic search that finds what you meant even if you forgot the exact words.",
+        "sr": "Zadaci direktno iz teksta beleški, sinhronizacija sa Apple Calendar-om i lokalna semantička pretraga koja nalazi potrebno čak i ako zaboravite tačne reči.",
+    },
+    "Доски, слайды и PDF": {
+        "en": "Boards, slides and PDF",
+        "sr": "Table, slajdovi i PDF",
+    },
+    "Бесконечные доски со схемами, презентации из Markdown, интерактивные HTML-виджеты, формулы, LaTeX и чистый экспорт в PDF.": {
+        "en": "Infinite boards with diagrams, Markdown presentations, interactive HTML widgets, formulas, LaTeX, and clean PDF export.",
+        "sr": "Beskonačne table sa dijagramima, prezentacije iz Markdown-a, interaktivni HTML vidžeti, formule, LaTeX i čist PDF izvoz.",
+    },
+    "Сейф для паролей": {
+        "en": "Password safe",
+        "sr": "Sef za lozinke",
+    },
+    "Пароли, коды 2FA и секреты живут рядом с мыслями. Touch ID и Windows Hello вместо мастер-пароля, автоочистка буфера и замок при сне.": {
+        "en": "Passwords, 2FA codes and secrets live next to your thoughts. Touch ID and Windows Hello instead of a master password, clipboard auto-clear, and lock on sleep.",
+        "sr": "Lozinke, 2FA kodovi i tajne žive pored vaših misli. Touch ID i Windows Hello umesto glavne lozinke, automatsko brisanje klipborda i zaključavanje pri spavanju.",
+    },
+    "Встроенный MCP-сервер": {
+        "en": "Built-in MCP server",
+        "sr": "Ugrađeni MCP server",
+    },
+    "Твоя локальная память для": {
+        "en": "Your local memory for",
+        "sr": "Tvoja lokalna memorija za",
+    },
+    ". Закрытые папки скрыты, журнал показывает каждое обращение.": {
+        "en": ". Private folders stay hidden, and the activity log shows every access.",
+        "sr": ". Zatvorene fascikle ostaju skrivene, a dnevnik prikazuje svaki pristup.",
+    },
+    "О проекте": {
+        "en": "About",
+        "sr": "O projektu",
+    },
+    "<notes> разрабатывается командой Edinstvo как открытый инструмент для спокойной работы с мыслями. Исходники и релизы доступны на": {
+        "en": "<notes> is built by Edinstvo as an open-source workspace for calm thinking. Source code and releases are available on",
+        "sr": "<notes> razvija tim Edinstvo kao otvoreni alat za miran rad sa mislima. Izvorni kod i izdanja dostupni su na",
+    },
+    ", а подробная инструкция по установке и возможностям — в": {
+        "en": ", and the full installation guide and feature reference live in the",
+        "sr": ", a detaljno uputstvo za instalaciju i mogućnosti nalaze se u",
+    },
+    "документации": {
+        "en": "documentation",
+        "sr": "dokumentaciji",
+    },
+    "Установка": {
+        "en": "Installation",
+        "sr": "Instalacija",
+    },
+    "Релизы": {
+        "en": "Releases",
+        "sr": "Izdanja",
+    },
+    "Сообщить о проблеме": {
+        "en": "Report an issue",
+        "sr": "Prijavi problem",
+    },
 }
