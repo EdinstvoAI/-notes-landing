@@ -55,40 +55,76 @@ function hydrateDownloadButton() {
 
 hydrateDownloadButton();
 
-// Если пришли из /docs/ с боковым переходом — плавно убираем шторку до конца вправо
-(function finishSlideIn() {
-  const dir = (() => { try { const v = sessionStorage.getItem("notesSlide"); sessionStorage.removeItem("notesSlide"); return v; } catch { return null; } })();
-  if (!dir || reducedMotion()) return;
-  const curtain = document.createElement("div");
-  curtain.className = "page-curtain";
-  curtain.style.transform = "translateX(0)";
-  document.documentElement.append(curtain);
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    curtain.style.transition = "transform 460ms cubic-bezier(.22, 1, .36, 1)";
-    curtain.style.transform = dir === "back" ? "translateX(-100%)" : "translateX(100%)";
-    curtain.addEventListener("transitionend", () => curtain.remove(), { once: true });
-    setTimeout(() => curtain.remove(), 600);
-  }));
-})();
+// Prefetch /docs/ HTML on hover for 0ms seamless transition
+let cachedDocsHtml = null;
+async function loadDocsHtml(url) {
+  if (cachedDocsHtml) return cachedDocsHtml;
+  const res = await fetch(url, { headers: { Accept: "text/html" } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  cachedDocsHtml = await res.text();
+  return cachedDocsHtml;
+}
 
-// Плавный боковой переход в /docs/ (слева направо до самого конца)
-document.addEventListener("click", (event) => {
+function ensureStylesheet(href) {
+  return new Promise((resolve) => {
+    if (document.head.querySelector(`link[rel="stylesheet"][href="${href}"]`)) { resolve(); return; }
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.onload = () => resolve();
+    link.onerror = () => resolve();
+    document.head.append(link);
+  });
+}
+
+document.addEventListener("pointerenter", (event) => {
+  const link = event.target.closest?.('a[href^="/docs/"]');
+  if (link) void loadDocsHtml(link.href).catch(() => {});
+}, true);
+
+// Seamless 120fps circular ViewTransition straight from the clicked button into live /docs/
+let docsInFlight = false;
+document.addEventListener("click", async (event) => {
   const link = event.target.closest?.('a[href^="/docs/"]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (reducedMotion()) return;
+  if (reducedMotion() || typeof document.startViewTransition !== "function") return;
   event.preventDefault();
-  try { sessionStorage.setItem("notesSlide", "forward"); } catch {}
-  const curtain = document.createElement("div");
-  curtain.className = "page-curtain";
-  curtain.style.transform = "translateX(-100%)";
-  document.documentElement.append(curtain);
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    curtain.style.transition = "transform 340ms cubic-bezier(.22, 1, .36, 1)";
-    curtain.style.transform = "translateX(0)";
-    const go = () => { location.href = link.href; };
-    curtain.addEventListener("transitionend", go, { once: true });
-    setTimeout(go, 420);
-  }));
+  if (docsInFlight) return;
+  docsInFlight = true;
+  try {
+    const html = await loadDocsHtml(link.href);
+    const docsDoc = new DOMParser().parseFromString(html, "text/html");
+    const fontLinks = [...docsDoc.head.querySelectorAll('link[href*="fonts.googleapis.com"]')];
+    for (const fl of fontLinks) {
+      if (!document.head.querySelector(`link[href="${fl.getAttribute("href")}"]`)) {
+        document.head.append(document.importNode(fl, true));
+      }
+    }
+    await ensureStylesheet("/docs/docs.css?v=202");
+    const langNow = document.documentElement.lang || "ru";
+    const targetUrl = new URL(link.href, location.origin);
+    if (langNow !== "ru" && !targetUrl.searchParams.has("lang")) targetUrl.searchParams.set("lang", langNow);
+
+    await runCircularWipe(link, () => {
+      for (const s of document.head.querySelectorAll('link[rel="stylesheet"]')) {
+        if (s.getAttribute("href")?.includes("styles.css")) s.remove();
+      }
+      document.title = docsDoc.title;
+      document.body.className = docsDoc.body.className;
+      const bodyClone = document.importNode(docsDoc.body, true);
+      bodyClone.querySelectorAll('img[src^="../assets/"]').forEach((img) => {
+        img.setAttribute("src", img.getAttribute("src").replace("../assets/", "/assets/"));
+      });
+      document.body.replaceChildren(...bodyClone.childNodes);
+      history.pushState(null, "", targetUrl.pathname + targetUrl.search + targetUrl.hash);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      void import("/docs/docs.js?v=202");
+    }, 640);
+  } catch {
+    location.href = link.href;
+  } finally {
+    docsInFlight = false;
+  }
 });
 
 // Smooth in-place language switch (RU / EN / SR) expanding straight from the clicked button

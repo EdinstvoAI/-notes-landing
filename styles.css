@@ -121,27 +121,43 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 /* Header */
 .rs-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   padding: 40px 0 0 var(--indent);
+}
+
+.rs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+.rs-header-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.rs-header-logo img {
+  height: 22px;
+  width: auto;
+  display: block;
 }
 
 .app-icon {
   position: relative;
   display: block;
-  width: 64px;
-  height: 64px;
-  border-radius: 17px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--line);
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15), 0 0 0 1px var(--line);
   transition: transform 520ms var(--ease-spring), box-shadow 420ms var(--ease-apple);
-  text-decoration: none;
   overflow: hidden;
+  flex-shrink: 0;
 }
-.app-icon:hover {
-  transform: scale(1.07) rotate(-5deg);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.24), 0 0 0 1px var(--ring);
+.rs-brand:hover .app-icon {
+  transform: scale(1.06) rotate(-4deg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--ring);
 }
-.app-icon:active { transform: scale(0.96); }
+.rs-brand:active .app-icon { transform: scale(0.96); }
 .app-icon img {
   position: absolute;
   inset: 0;
@@ -497,7 +513,8 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 @media (max-width: 560px) {
   .rs-wrap { padding: 0 18px 64px; }
   .rs-header { padding-top: 22px; }
-  .app-icon { width: 54px; height: 54px; border-radius: 15px; }
+  .app-icon { width: 42px; height: 42px; border-radius: 11px; }
+  .rs-header-logo img { height: 19px; }
   .rs-hero { margin-top: 22px; }
   .rs-hero h1 { font-size: clamp(24px, 7.2vw, 30px); }
   .rs-lead { font-size: 16px; line-height: 1.46; }
