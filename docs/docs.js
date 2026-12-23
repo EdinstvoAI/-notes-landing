@@ -51,6 +51,8 @@ menuBtn?.addEventListener("click", () => {
 // Multi-page docs navigation (1 clean section per view, like glass.makark.ru/ru/docs/)
 const pages = [...document.querySelectorAll(".doc-page")];
 const navLinks = [...document.querySelectorAll(".nav-link")];
+const navGroups = [...document.querySelectorAll(".nav-group[data-audience]")];
+const audienceBtns = [...document.querySelectorAll(".audience-btn")];
 const crumbGroup = document.getElementById("crumb-group");
 const crumbTitle = document.getElementById("crumb-title");
 const prevBtn = document.getElementById("pager-prev");
@@ -59,14 +61,44 @@ const pageFooter = document.getElementById("page-footer");
 const tocList = document.getElementById("toc-list");
 
 let activeId = "start";
+let currentAudience = "user";
 function tr(text) {
   const dict = DOCS_DICT[currentLang];
   return (dict && dict[text]) || text;
 }
 
+function visiblePages() {
+  return pages.filter((p) => (p.dataset.audience || "user") === currentAudience);
+}
+
+function setAudience(mode, navigate = false) {
+  currentAudience = mode === "dev" ? "dev" : "user";
+  audienceBtns.forEach((b) => {
+    const on = b.dataset.audience === currentAudience;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  navGroups.forEach((g) => {
+    g.hidden = g.dataset.audience !== currentAudience;
+  });
+  try { localStorage.setItem("docs_audience", currentAudience); } catch {}
+  if (navigate) {
+    const list = visiblePages();
+    if (list.length && !list.some((p) => p.id === activeId)) {
+      showPage(list[0].id);
+    } else {
+      showPage(activeId, false);
+    }
+  }
+}
+
+audienceBtns.forEach((b) => b.addEventListener("click", () => setAudience(b.dataset.audience, true)));
+
 function showPage(id, pushHash = true) {
   const target = pages.find((p) => p.id === id) || pages[0];
   if (!target) return;
+  const pageAudience = target.dataset.audience || "user";
+  if (pageAudience !== currentAudience) setAudience(pageAudience, false);
   activeId = target.id;
   pages.forEach((p) => p.classList.toggle("active", p === target));
   navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
@@ -74,9 +106,10 @@ function showPage(id, pushHash = true) {
   if (crumbGroup) crumbGroup.textContent = tr(target.dataset.group || "");
   if (crumbTitle) crumbTitle.textContent = tr(target.dataset.title || "");
 
-  const idx = pages.indexOf(target);
-  const prev = pages[idx - 1] || null;
-  const next = pages[idx + 1] || null;
+  const list = visiblePages();
+  const idx = list.indexOf(target);
+  const prev = idx > 0 ? list[idx - 1] : null;
+  const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
   if (prevBtn) { prevBtn.disabled = !prev; prevBtn.onclick = () => prev && showPage(prev.id); }
   if (nextBtn) { nextBtn.disabled = !next; nextBtn.onclick = () => next && showPage(next.id); }
 
@@ -202,7 +235,7 @@ const winMore = document.getElementById("win-more-btn");
 const winRun = document.getElementById("win-run-btn");
 winMore?.addEventListener("click", () => {
   if (winRun) winRun.hidden = false;
-  winMore.textContent = "Приложение: notes_2.0.1_x64-setup.exe | Издатель: Неизвестный издатель";
+  winMore.textContent = "Приложение: notes_2.4.0_x64-setup.exe | Издатель: Неизвестный издатель";
 });
 winRun?.addEventListener("click", () => { winRun.textContent = "Готово, установщик запущен"; });
 
@@ -255,13 +288,27 @@ function applyDocsLang(lang) {
   showPage(activeId, false);
 }
 
-const urlLang = new URLSearchParams(location.search).get("lang");
+const urlParams = new URLSearchParams(location.search);
+const urlLang = urlParams.get("lang");
+const urlMode = urlParams.get("mode");
 const refLang = document.referrer.includes("/en/") ? "en" : document.referrer.includes("/sr/") ? "sr" : null;
 const savedLang = (() => { try { return localStorage.getItem("docs-lang"); } catch { return null; } })();
+const savedMode = (() => { try { return localStorage.getItem("docs_audience"); } catch { return null; } })();
 const initLang = urlLang || refLang || savedLang || "ru";
 const initialHash = location.hash.slice(1);
+if (pages.some((p) => p.id === initialHash)) {
+  const hashPage = pages.find((p) => p.id === initialHash);
+  setAudience(hashPage?.dataset.audience || "user", false);
+} else if (urlMode === "dev" || urlMode === "user") {
+  setAudience(urlMode, false);
+} else if (savedMode === "dev") {
+  setAudience("dev", false);
+} else {
+  setAudience("user", false);
+}
 if (initLang !== "ru") applyDocsLang(initLang);
-showPage(pages.some((p) => p.id === initialHash) ? initialHash : "start", false);
+const defaultPage = pages.some((p) => p.id === initialHash) ? initialHash : (visiblePages()[0]?.id || "start");
+showPage(defaultPage, false);
 
 langBtn?.addEventListener("click", (e) => {
   const next = DOCS_LANGS[(DOCS_LANGS.indexOf(currentLang) + 1) % DOCS_LANGS.length];
