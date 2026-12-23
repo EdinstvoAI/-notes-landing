@@ -1,8 +1,22 @@
+import { launchNotesRipple, revealNotesRipple } from "../assets/ripple.js";
+import { DOCS_DICT, DOCS_LANGS } from "./docs-i18n.js";
+
 const root = document.documentElement;
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches);
 root.dataset.mode = isDark() ? "dark" : "light";
+
+revealNotesRipple();
+
+// Return to landing with signature slats ripple
+document.querySelector(".logo")?.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  const r = e.currentTarget.getBoundingClientRect();
+  const home = currentLang === "ru" ? "/" : `/${currentLang}/`;
+  launchNotesRipple(home, r.left + r.width / 2, r.top + r.height / 2);
+});
 
 function runCircularWipe(anchor, mutate, duration = 560) {
   if (reducedMotion() || typeof document.startViewTransition !== "function") {
@@ -20,6 +34,7 @@ function runCircularWipe(anchor, mutate, duration = 560) {
       { duration, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)" }
     );
   }).catch(() => {});
+  vt.finished.catch(() => {});
 }
 
 document.getElementById("theme-toggle")?.addEventListener("click", (e) => {
@@ -151,4 +166,50 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
 
 document.querySelector(".back-to-top")?.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Smooth RU / EN / SR language switcher with circular wipe
+const origTextNodes = new Map();
+const origPlaceholders = new Map();
+function snapshotOriginals() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const trimmed = node.nodeValue?.trim();
+    if (trimmed && !origTextNodes.has(node)) origTextNodes.set(node, node.nodeValue);
+  }
+  document.querySelectorAll("[placeholder]").forEach((el) => {
+    if (!origPlaceholders.has(el)) origPlaceholders.set(el, el.getAttribute("placeholder") || "");
+  });
+}
+snapshotOriginals();
+
+let currentLang = "ru";
+const langBtn = document.getElementById("lang-toggle");
+function applyDocsLang(lang) {
+  currentLang = DOCS_LANGS.includes(lang) ? lang : "ru";
+  root.lang = currentLang;
+  if (langBtn) langBtn.textContent = currentLang.toUpperCase();
+  const dict = DOCS_DICT[currentLang] || null;
+  for (const [node, orig] of origTextNodes.entries()) {
+    if (!dict) { node.nodeValue = orig; continue; }
+    const trimmed = orig.trim();
+    const mapped = dict[trimmed];
+    if (mapped) node.nodeValue = orig.replace(trimmed, mapped);
+  }
+  for (const [el, orig] of origPlaceholders.entries()) {
+    el.setAttribute("placeholder", (dict && dict[orig]) || orig);
+  }
+  try { localStorage.setItem("docs-lang", currentLang); } catch {}
+}
+
+const urlLang = new URLSearchParams(location.search).get("lang");
+const refLang = document.referrer.includes("/en/") ? "en" : document.referrer.includes("/sr/") ? "sr" : null;
+const savedLang = (() => { try { return localStorage.getItem("docs-lang"); } catch { return null; } })();
+const initLang = urlLang || refLang || savedLang || "ru";
+if (initLang !== "ru") applyDocsLang(initLang);
+
+langBtn?.addEventListener("click", (e) => {
+  const next = DOCS_LANGS[(DOCS_LANGS.indexOf(currentLang) + 1) % DOCS_LANGS.length];
+  runCircularWipe(e.currentTarget, () => applyDocsLang(next), 560);
 });

@@ -1,3 +1,5 @@
+import { launchNotesRipple, prefetchPage, revealNotesRipple } from "./assets/ripple.js";
+
 const root = document.documentElement;
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -50,6 +52,21 @@ function hydrateDownloadButton() {
 }
 
 hydrateDownloadButton();
+revealNotesRipple();
+
+// Prefetch /docs/ on hover and launch signature fluted-glass slats ripple on click
+document.addEventListener("pointerenter", (event) => {
+  const link = event.target.closest?.('a[href^="/docs/"]');
+  if (link) prefetchPage(link.href);
+}, true);
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="/docs/"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const r = link.getBoundingClientRect();
+  launchNotesRipple(link.href, r.left + r.width / 2, r.top + r.height / 2);
+});
 
 // Smooth in-place language switch (RU / EN / SR) with circular wipe
 let langInFlight = false;
@@ -91,6 +108,21 @@ document.addEventListener("click", async (event) => {
         });
       }
       hydrateDownloadButton();
+revealNotesRipple();
+
+// Prefetch /docs/ on hover and launch signature fluted-glass slats ripple on click
+document.addEventListener("pointerenter", (event) => {
+  const link = event.target.closest?.('a[href^="/docs/"]');
+  if (link) prefetchPage(link.href);
+}, true);
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="/docs/"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const r = link.getBoundingClientRect();
+  launchNotesRipple(link.href, r.left + r.width / 2, r.top + r.height / 2);
+});
     }, 600);
   } catch {
     location.href = link.href;
