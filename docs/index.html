@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Документация / &lt;notes&gt; v2.0.1</title>
-  <meta name="description" content="Документация и установка <notes> 2.0.1 для macOS и Windows: заметки в Markdown, доски, презентации, виджеты, MCP, календарь, надиктовка, сейф и git.">
+  <title>Документация / &lt;notes&gt; v2.1.0</title>
+  <meta name="description" content="Документация и установка <notes> 2.1.0 для macOS и Windows: заметки в Markdown, теги, связанные фрагменты, диаграммы, доски, презентации, виджеты, MCP, календарь, надиктовка, сейф и git.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="docs.css?v=203">
-  <script type="module" src="docs.js?v=203"></script>
+  <link rel="stylesheet" href="docs.css?v=210">
+  <script type="module" src="docs.js?v=210"></script>
 </head>
 <body>
   <header class="docs-header">
@@ -25,7 +25,7 @@
         <img class="logo-word theme-light-only" src="../assets/icons/logo-black.png" alt="<notes>" height="15">
         <img class="logo-word theme-dark-only" src="../assets/icons/logo-white.png" alt="<notes>" height="15">
       </a>
-      <a class="version" href="#start" title="Версия v2.0.1">v2.0.1</a>
+      <a class="version" href="#start" title="Версия v2.1.0">v2.1.0</a>
     </div>
     <button class="search-open" id="open-search" type="button" aria-label="Поиск по документации">
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -53,8 +53,8 @@
         <section class="nav-group">
           <h2 class="nav-caption"><svg viewBox="0 0 24 24"><path d="M5 19c2-6 6-10 14-14-4 8-8 12-14 14Zm0 0 3-1M9 11l4 4"/></svg><span>Быстрый старт</span></h2>
           <ul>
-            <li><a class="nav-link active" href="#start" data-group="Быстрый старт"><span>Введение</span><span class="ver-chip">2.0.1</span></a></li>
-            <li><a class="nav-link" href="#install" data-group="Быстрый старт"><span>Установка</span><span class="ver-chip">2.0.1</span></a></li>
+            <li><a class="nav-link active" href="#start" data-group="Быстрый старт"><span>Введение</span><span class="ver-chip">2.1.0</span></a></li>
+            <li><a class="nav-link" href="#install" data-group="Быстрый старт"><span>Установка</span><span class="ver-chip">2.1.0</span></a></li>
           </ul>
         </section>
         <section class="nav-group">
@@ -100,24 +100,24 @@
         </div>
         <p class="page-lead">&lt;notes&gt; открытое приложение для заметок на macOS и Windows. Все заметки, доски, презентации и виджеты хранятся обычными файлами <code>.md</code> в вашей папке, без закрытой базы и подписок.</p>
         <div class="start">
-          <a class="primary" href="#install">Установить v2.0.1</a>
+          <a class="primary" href="#install">Установить v2.1.0</a>
           <a href="#dev-widgets">Виджеты и MCP</a>
           <a href="https://github.com/EdinstvoAI/-notes-/releases">Релизы на GitHub</a>
         </div>
 
-        <h2 id="whats-new">Что нового <span class="ver-chip">2.0.1</span></h2>
+        <h2 id="whats-new">Что нового <span class="ver-chip">2.1.0</span></h2>
         <table>
           <tr><th>Обновление</th><th>Что изменилось</th></tr>
-          <tr><td>Экспорт в PDF</td><td>Нативная печать и сохранение в PDF на macOS и Windows, контрастная светлая страница и заглушки для интерактивных виджетов.</td></tr>
-          <tr><td>Горячие клавиши</td><td>Кроссплатформенные сочетания по <code>KeyboardEvent.code</code>: работают одинаково на Windows и в русской раскладке.</td></tr>
-          <tr><td>Анимации на Windows</td><td>Плавные GPU-композитные переходы без мерцания на Windows 10 и 11.</td></tr>
-          <tr><td>Статус календаря</td><td>Точное отображение доступа к Apple Calendar на macOS и статус экспорта <code>.ics</code> на Windows.</td></tr>
-          <tr><td>Аудит Сейфа</td><td>Усилена криптография и защита локального сейфа паролей и 2FA-кодов.</td></tr>
-          <tr><td>Служебные папки</td><td>Служебные папки других разделов скрыты в дереве заметок и защищены от случайной перезаписи.</td></tr>
+          <tr><td>Навигация по папкам и заметкам</td><td>Переработанное взаимодействие с деревом и карточками папок, защита от циклического переноса и удобное перетаскивание.</td></tr>
+          <tr><td>Теги заметок и папок</td><td>Явные теги в frontmatter заметок и на папках (без навязчивых автотегов), быстрая фильтрация в обзоре и перенос тегов при перемещении папок.</td></tr>
+          <tr><td>Связанные фрагменты</td><td>Внутренние ссылки <code>[[заметка]]</code>, живые встраиваемые блоки <code>![[заметка^id]]</code> (текст и таблицы), обратные ссылки и защита от циклов.</td></tr>
+          <tr><td>Диаграммы и схемы</td><td>Расширенная локальная поддержка Mermaid (<code>flowchart</code>, <code>sequenceDiagram</code>, <code>stateDiagram-v2</code>, <code>mindmap</code>), заголовки схем и изоляция ошибок.</td></tr>
+          <tr><td>Плавное переключение темы</td><td>Мягкий переход между светлой и тёмной темой во всех разделах интерфейса и встроенных виджетах.</td></tr>
+          <tr><td>Проверка обновлений</td><td>Автоматическая и ручная проверка новых версий через GitHub Releases API в Настройках («О программе») без токена и телеметрии.</td></tr>
         </table>
 
         <div class="cards">
-          <a href="#install"><b>Установка v2.0.1</b><span>Пошаговая инструкция для macOS (.dmg) и Windows (.exe) с разбором первого запуска.</span></a>
+          <a href="#install"><b>Установка v2.1.0</b><span>Пошаговая инструкция для macOS (.dmg) и Windows (.exe) с разбором первого запуска.</span></a>
           <a href="#notes"><b>Заметки и Markdown</b><span>Графические таблицы, сравнение картинок, схемы Mermaid и экспорт в PDF.</span></a>
           <a href="#sync-safe"><b>Синхронизация и сейф</b><span>История правок в Git/GitHub, Touch ID, Windows Hello и 2FA-коды.</span></a>
           <a href="#dev-widgets"><b>Свои виджеты и MCP</b><span>Локальные HTML-виджеты в песочнице и подключение Claude, Codex, Cursor.</span></a>
@@ -126,7 +126,7 @@
 
       <!-- 2. Установка -->
       <article class="doc-page" id="install" data-title="Установка" data-group="Быстрый старт">
-        <h1>Установка v2.0.1</h1>
+        <h1>Установка v2.1.0</h1>
         <p class="page-lead">Выберите вашу систему. Ниже показан каждый шаг установки и первого запуска приложения на macOS и Windows.</p>
 
         <div class="os-switch" role="tablist">
@@ -138,7 +138,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Откройте образ .dmg и перетащите приложение в Программы</b></div>
-              <p>Скачайте <code>notes_2.0.1_aarch64.dmg</code> со страницы релиза и перетащите <code>notes.app</code> в папку <code>Applications</code>.</p>
+              <p>Скачайте <code>notes_2.1.0_aarch64.dmg</code> со страницы релиза и перетащите <code>notes.app</code> в папку <code>Applications</code>.</p>
             </div>
             <div class="step-card">
               <div class="step-head"><span class="step-num">2</span><b>Первый запуск: разрешите открытие в Системных настройках</b></div>
@@ -159,7 +159,7 @@
           <div class="install-steps">
             <div class="step-card">
               <div class="step-head"><span class="step-num">1</span><b>Скачайте и запустите установщик .exe</b></div>
-              <p>Загрузите <code>notes_2.0.1_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
+              <p>Загрузите <code>notes_2.1.0_x64-setup.exe</code> со страницы релиза и запустите файл.</p>
             </div>
             <div class="step-card">
               <div class="step-head"><span class="step-num">2</span><b>Пройдите окно Windows SmartScreen</b></div>
@@ -182,7 +182,7 @@
         </div>
 
         <div class="start" style="margin-top:22px">
-          <a class="primary" href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.0.1" target="_blank" rel="noreferrer">Скачать v2.0.1 на GitHub</a>
+          <a class="primary" href="https://github.com/EdinstvoAI/-notes-/releases/tag/v2.1.0" target="_blank" rel="noreferrer">Скачать v2.1.0 на GitHub</a>
         </div>
       </article>
 
@@ -194,7 +194,9 @@
         <ul>
           <li><strong>Графические таблицы</strong>: редактируются по ячейкам кликом, переход по Enter, добавление строк и колонок при сохранении стандартного Markdown.</li>
           <li><strong>Сравнение изображений</strong>: наведите на картинку и нажмите «сравнить с другим» (режимы ползунка, прозрачности и рядом).</li>
-          <li><strong>Схемы Mermaid</strong>: блок <code>```mermaid</code> строит блок-схемы и sequence-диаграммы в SVG локально.</li>
+          <li><strong>Теги заметок и папок</strong>: назначайте теги в frontmatter заметки или на папку и фильтруйте заметки в обзоре одним кликом.</li>
+          <li><strong>Связанные фрагменты</strong>: ссылайтесь на документы через <code>[[заметка]]</code> или встраивайте живой фрагмент через <code>![[заметка^block-id]]</code> с отслеживанием обратных ссылок.</li>
+          <li><strong>Схемы Mermaid</strong>: блок <code>```mermaid</code> строит <code>flowchart</code>, <code>sequenceDiagram</code>, <code>stateDiagram-v2</code> и <code>mindmap</code> в SVG локально.</li>
           <li><strong>Экспорт в PDF</strong>: правый клик по заметке, меню Файл на macOS или <code>⌘⇧E</code> / <code>Ctrl⇧E</code> с выбором формата, ориентации и полей.</li>
         </ul>
       </article>
